@@ -97,7 +97,7 @@ function Feature({ progress }: { progress: Progress }) {
               <button type="button" className={alive ? "on" : ""} aria-pressed={alive} onClick={() => setAlive(true)}>Hidup</button>
             </div>
           </div>
-          <h2 id="feature-title" className="display">Lima dunia.<br />Satu rak buku.</h2>
+          <h2 id="feature-title" className="display">Enam dunia.<br />Satu rak buku.</h2>
           <p className="feature-note">Bukan cuma main. Setiap ronde, menang atau kalah, meninggalkan buku di rak yang sama. Nyalakan untuk melihatnya bergerak.</p>
         </div>
 
@@ -105,7 +105,7 @@ function Feature({ progress }: { progress: Progress }) {
           <div className="stage-art">
             <Banner game={KAZE} className="stage-img" />
             <span className="glass glass-a"><b className="mono">{progress.unique.length} / {total}</b> Buku Terbuka</span>
-            <span className="glass glass-b"><b className="mono">05</b> Game 3D</span>
+            <span className="glass glass-b"><b className="mono">06</b> Game 3D</span>
           </div>
 
           <div className="callout co-1"><span className="co-pill"><i />Skill otomatis</span><span className="co-line" /></div>
@@ -203,7 +203,7 @@ function Shelf({ progress, onRead }: { progress: Progress; onRead: (b: Book) => 
         <div className="rak-intro">
           <span className="kicker mono light">04 — PUSTAKA</span>
           <h2 id="rak-title" className="display">Rak Buku Gabungan.</h2>
-          <p className="sub">Semua buku yang kamu buka dari kelima game terkumpul di satu rak.</p>
+          <p className="sub">Semua buku yang kamu buka dari keenam game terkumpul di satu rak.</p>
         </div>
 
         <div className="window">
@@ -358,7 +358,7 @@ function FinalCta() {
       </div>
       <footer className="footer">
         <div className="wrap footer-inner">
-          <span>Semuaide GitHub · 5 Game 3D · 36 Buku Best-Seller</span>
+          <span>Semuaide GitHub · 6 Game 3D · 36 Buku Best-Seller</span>
         </div>
       </footer>
     </section>
