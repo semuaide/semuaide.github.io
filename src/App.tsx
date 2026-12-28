@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { GAMES, type GameInfo } from "./data/games";
+import { GAMES, GAME_CATEGORIES, type GameCategory, type GameInfo } from "./data/games";
 import { BOOKS, CATEGORIES, type Book } from "./data/books";
 import { useProgress, type Progress } from "./progress";
 
@@ -120,15 +120,16 @@ function Feature({ progress }: { progress: Progress }) {
 /* ---------- 3. Games ---------- */
 function GameCard({ game, unlocked, index }: { game: GameInfo; unlocked: number; index: number }) {
   return (
-    <article className="game-card">
+    <article className={"game-card" + (game.category === "Horor 3D" ? " is-horror" : "")}>
       <a className="game-banner" href={game.url} aria-label={`Main ${game.name}`} tabIndex={-1}>
         <Banner game={game} />
         <span className="game-index mono">{pad(index + 1)}</span>
+        <span className={"game-cat-badge" + (game.category === "Horor 3D" ? " is-horror" : "")}>{game.category}</span>
       </a>
       <div className="game-body">
         <div className="game-meta">
           <span className="mono game-no">{pad(index + 1)} / {pad(GAMES.length)}</span>
-          <span className="game-unlocked mono"><Icon n="book" s={13} /> {unlocked} / {BOOKS.length} buku</span>
+          <span className="game-unlocked mono"><Icon n="book" s={13} /> {unlocked} / {game.bookTotal} buku</span>
         </div>
         <h3>{game.name}</h3>
         <p className="hook">{game.hook}</p>
@@ -142,20 +143,50 @@ function GameCard({ game, unlocked, index }: { game: GameInfo; unlocked: number;
 }
 
 function Games({ progress }: { progress: Progress }) {
+  const [activeCat, setActiveCat] = useState<"Semua" | GameCategory>("Semua");
+
+  const counts = useMemo(() => {
+    const map: Record<string, number> = { Semua: GAMES.length };
+    for (const g of GAMES) map[g.category] = (map[g.category] ?? 0) + 1;
+    return map;
+  }, []);
+
+  const visibleGames = useMemo(
+    () => (activeCat === "Semua" ? GAMES : GAMES.filter((g) => g.category === activeCat)),
+    [activeCat]
+  );
+
   return (
     <section className="games" id="game" aria-labelledby="games-title">
       <div className="wrap">
         <div className="games-head">
-          <span className="kicker mono">03 — DAFTAR GAME</span>
+          <span className="kicker mono">03 — DAFTAR GAME ({GAMES.length} GAME 3D)</span>
           <h2 id="games-title" className="display">Pilih duniamu.</h2>
-          <p className="sub-dark">Satu ketuk langsung main. Semua game menyimpan buku ke rak yang sama.</p>
+          <p className="sub-dark">Satu ketuk langsung main di browser. Jelajahi 10 game Horor 3D adaptif, aksi arkade, hingga diorama santai—semuanya membuka rak buku best-seller.</p>
+          <div className="game-filters" role="tablist" aria-label="Filter kategori game">
+            {GAME_CATEGORIES.map((c) => (
+              <button
+                key={c}
+                type="button"
+                role="tab"
+                aria-selected={activeCat === c}
+                className={"gf-pill" + (activeCat === c ? " on" : "") + (c === "Horor 3D" ? " is-horror" : "")}
+                onClick={() => setActiveCat(c)}
+              >
+                {c} <span className="gf-count mono">{counts[c] ?? 0}</span>
+              </button>
+            ))}
+          </div>
         </div>
         <div className="cards">
-          {GAMES.map((g, i) => (
-            <GameCard key={g.id} game={g} index={i} unlocked={progress.byGame[g.id]?.length ?? 0} />
-          ))}
+          {visibleGames.map((g) => {
+            const globalIdx = GAMES.indexOf(g);
+            return (
+              <GameCard key={g.id} game={g} index={globalIdx} unlocked={progress.byGame[g.id]?.length ?? 0} />
+            );
+          })}
         </div>
-        <p className="soon mono">+ GAME BARU SEGERA HADIR</p>
+        <p className="soon mono">+ {GAMES.length} GAME 3D SIAP DIMAINKAN · KOLEKSI TERUS BERTAMBAH</p>
       </div>
     </section>
   );
@@ -203,7 +234,7 @@ function Shelf({ progress, onRead }: { progress: Progress; onRead: (b: Book) => 
         <div className="rak-intro">
           <span className="kicker mono light">04 — PUSTAKA</span>
           <h2 id="rak-title" className="display">Rak Buku Gabungan.</h2>
-          <p className="sub">Semua buku yang kamu buka dari keenam game terkumpul di satu rak.</p>
+          <p className="sub">Semua buku yang kamu buka dari seluruh 19 game 3D terkumpul di satu rak.</p>
         </div>
 
         <div className="window">
@@ -358,7 +389,7 @@ function FinalCta() {
       </div>
       <footer className="footer">
         <div className="wrap footer-inner">
-          <span>Semuaide GitHub · 6 Game 3D · 36 Buku Best-Seller</span>
+          <span>Semuaide GitHub · 19 Game 3D · 10 Horor Adaptif · Rak Buku Best-Seller</span>
         </div>
       </footer>
     </section>

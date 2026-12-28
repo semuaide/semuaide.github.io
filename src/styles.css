@@ -1,4 +1,4 @@
-/* Semuaide Play — Apple-inspired editorial storytelling */
+/* Semuaide GitHub — Apple-inspired editorial storytelling */
 :root {
   --black: #050507;
   --ink: #0b0b0f;
@@ -398,4 +398,72 @@ h1, h2, h3, h4, p { margin: 0; }
   .cta-label { font-size: clamp(12px, 3.3vw, 13.5px); gap: 4px; }
   .cta-btn { padding: 11px 12px; font-size: clamp(12px, 3.3vw, 13.5px); }
   .dark-bar { padding-left: 12px; }
+}
+
+
+/* ---------- Game Category Filter Pills & Badges ---------- */
+.game-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.gf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: rgba(20, 17, 12, 0.06);
+  border: 1px solid rgba(20, 17, 12, 0.1);
+  color: #2b261e;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease;
+}
+.gf-pill:hover {
+  background: rgba(20, 17, 12, 0.11);
+}
+.gf-pill.on {
+  background: #14110c;
+  border-color: #14110c;
+  color: #fff;
+}
+.gf-pill.is-horror.on {
+  background: #7c1d26;
+  border-color: #7c1d26;
+  color: #fff;
+}
+.gf-count {
+  font-size: 11px;
+  opacity: 0.72;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.14);
+}
+.gf-pill.on .gf-count {
+  opacity: 0.92;
+  background: rgba(255, 255, 255, 0.18);
+}
+.game-cat-badge {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: rgba(14, 14, 18, 0.72);
+  color: #f5f2eb;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.game-cat-badge.is-horror {
+  background: rgba(124, 29, 38, 0.86);
+  border-color: rgba(255, 160, 168, 0.35);
+  color: #fff2f3;
 }
