@@ -160,9 +160,9 @@ function Games({ progress }: { progress: Progress }) {
     <section className="games" id="game" aria-labelledby="games-title">
       <div className="wrap">
         <div className="games-head">
-          <span className="kicker mono">03 — DAFTAR GAME ({GAMES.length} GAME 3D)</span>
+          <span className="kicker mono">03 — DAFTAR GAME ({GAMES.length} GAME)</span>
           <h2 id="games-title" className="display">Pilih duniamu.</h2>
-          <p className="sub-dark">Satu ketuk langsung main di browser. Jelajahi 10 game Horor 3D adaptif, aksi arkade, hingga diorama santai—semuanya membuka rak buku best-seller.</p>
+          <p className="sub-dark">Satu ketuk langsung main di browser. Jelajahi 9 game Horor 3D adaptif, aksi arkade 3D dan pixel art, hingga diorama santai—semuanya membuka rak buku best-seller.</p>
           <div className="game-filters" role="tablist" aria-label="Filter kategori game">
             {GAME_CATEGORIES.map((c) => (
               <button
@@ -186,7 +186,7 @@ function Games({ progress }: { progress: Progress }) {
             );
           })}
         </div>
-        <p className="soon mono">+ {GAMES.length} GAME 3D SIAP DIMAINKAN · KOLEKSI TERUS BERTAMBAH</p>
+        <p className="soon mono">+ {GAMES.length} GAME SIAP DIMAINKAN · KOLEKSI TERUS BERTAMBAH</p>
       </div>
     </section>
   );
@@ -234,7 +234,7 @@ function Shelf({ progress, onRead }: { progress: Progress; onRead: (b: Book) => 
         <div className="rak-intro">
           <span className="kicker mono light">04 — PUSTAKA</span>
           <h2 id="rak-title" className="display">Rak Buku Gabungan.</h2>
-          <p className="sub">Semua buku yang kamu buka dari seluruh 19 game 3D terkumpul di satu rak.</p>
+          <p className="sub">Semua buku yang kamu buka dari seluruh 19 game terkumpul di satu rak.</p>
         </div>
 
         <div className="window">
@@ -389,7 +389,7 @@ function FinalCta() {
       </div>
       <footer className="footer">
         <div className="wrap footer-inner">
-          <span>Semuaide GitHub · 19 Game 3D · 10 Horor Adaptif · Rak Buku Best-Seller</span>
+          <span>Semuaide GitHub · 19 Game · 9 Horor Adaptif · Rak Buku Best-Seller</span>
         </div>
       </footer>
     </section>
