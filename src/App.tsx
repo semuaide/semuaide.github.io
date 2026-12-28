@@ -97,7 +97,7 @@ function Feature({ progress }: { progress: Progress }) {
               <button type="button" className={alive ? "on" : ""} aria-pressed={alive} onClick={() => setAlive(true)}>Hidup</button>
             </div>
           </div>
-          <h2 id="feature-title" className="display">Enam dunia.<br />Satu rak buku.</h2>
+          <h2 id="feature-title" className="display">Sembilan belas dunia.<br />Satu rak buku.</h2>
           <p className="feature-note">Bukan cuma main. Setiap ronde, menang atau kalah, meninggalkan buku di rak yang sama. Nyalakan untuk melihatnya bergerak.</p>
         </div>
 
@@ -105,7 +105,7 @@ function Feature({ progress }: { progress: Progress }) {
           <div className="stage-art">
             <Banner game={KAZE} className="stage-img" />
             <span className="glass glass-a"><b className="mono">{progress.unique.length} / {total}</b> Buku Terbuka</span>
-            <span className="glass glass-b"><b className="mono">06</b> Game 3D</span>
+            <span className="glass glass-b"><b className="mono">19</b> Game 3D</span>
           </div>
 
           <div className="callout co-1"><span className="co-pill"><i />Skill otomatis</span><span className="co-line" /></div>
