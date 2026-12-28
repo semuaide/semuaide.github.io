@@ -7,6 +7,7 @@ type StatusFilter = "semua" | "terbuka" | "terkunci";
 
 const NEO = GAMES[0];
 const gameById = (id: string) => GAMES.find((g) => g.id === id)!;
+const KAZE = gameById("kaze-pedang-angin");
 const pad = (n: number) => String(n).padStart(2, "0");
 
 function Icon({ n, s = 18 }: { n: string; s?: number }) {
@@ -40,9 +41,9 @@ function Banner({ game, eager = false, className }: { game: GameInfo; eager?: bo
 function Nav({ opened, total }: { opened: number; total: number }) {
   return (
     <header className="nav">
-      <a className="brand" href="#top" aria-label="Semuaide Play, ke atas">
+      <a className="brand" href="#top" aria-label="Semuaide GitHub, ke atas">
         <span className="brand-mark" aria-hidden><i /><i /><i /></span>
-        Semuaide Play
+        Semuaide GitHub
       </a>
       <a className="nav-pill" href="#rak">
         Rak Buku <span className="nav-count mono">{opened}/{total}</span>
@@ -56,9 +57,9 @@ function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="wrap hero-copy">
-        <span className="badge-line">Portal Game &amp; Pustaka</span>
-        <h1 id="hero-title" className="display">Main sebentar.<br />Bawa pulang<br className="m-only" /> bukunya.</h1>
-        <p className="sub">Tiga game 3D — Neo-Tokyo Survivor, Galaksi Helix 3D, dan Arkade Awan — dengan 36 buku best-seller bersampul asli yang terbuka setiap kali kamu main.</p>
+        <span className="badge-line">ARKADE 3D GAMES</span>
+        <h1 id="hero-title" className="display">Main seru.<br />Pulang bawa buku.</h1>
+        <p className="sub">Masuk ke dunia game 3D langsung dari browser tanpa instal. Setiap ronde yang kamu mainkan membuka ringkasan buku best-seller dunia lengkap dengan sampul aslinya.</p>
         <div className="cta-bar">
           <span className="cta-label"><span className="mono">01</span><i aria-hidden>·</i>{NEO.name}</span>
           <a className="cta-btn" href={NEO.url}>Main Sekarang <Icon n="arrow" s={17} /></a>
@@ -96,15 +97,15 @@ function Feature({ progress }: { progress: Progress }) {
               <button type="button" className={alive ? "on" : ""} aria-pressed={alive} onClick={() => setAlive(true)}>Hidup</button>
             </div>
           </div>
-          <h2 id="feature-title" className="display">Tiga dunia.<br />Satu rak buku.</h2>
+          <h2 id="feature-title" className="display">Lima dunia.<br />Satu rak buku.</h2>
           <p className="feature-note">Bukan cuma main. Setiap ronde, menang atau kalah, meninggalkan buku di rak yang sama. Nyalakan untuk melihatnya bergerak.</p>
         </div>
 
         <div className="stage">
           <div className="stage-art">
-            <Banner game={NEO} className="stage-img" />
+            <Banner game={KAZE} className="stage-img" />
             <span className="glass glass-a"><b className="mono">{progress.unique.length} / {total}</b> Buku Terbuka</span>
-            <span className="glass glass-b"><b className="mono">03</b> Game 3D</span>
+            <span className="glass glass-b"><b className="mono">05</b> Game 3D</span>
           </div>
 
           <div className="callout co-1"><span className="co-pill"><i />Skill otomatis</span><span className="co-line" /></div>
@@ -202,13 +203,13 @@ function Shelf({ progress, onRead }: { progress: Progress; onRead: (b: Book) => 
         <div className="rak-intro">
           <span className="kicker mono light">04 — PUSTAKA</span>
           <h2 id="rak-title" className="display">Rak Buku Gabungan.</h2>
-          <p className="sub">Semua buku yang kamu buka dari ketiga game terkumpul di satu rak.</p>
+          <p className="sub">Semua buku yang kamu buka dari kelima game terkumpul di satu rak.</p>
         </div>
 
         <div className="window">
           <div className="win-bar dark">
             <span className="dots" aria-hidden><i /><i /><i /></span>
-            <span className="mono win-title">semuaide-play / rak-buku</span>
+            <span className="mono win-title">semuaide-github / rak-buku</span>
             <span className="mono win-live">{opened}/{total}</span>
           </div>
 
@@ -357,7 +358,7 @@ function FinalCta() {
       </div>
       <footer className="footer">
         <div className="wrap footer-inner">
-          <span>Semuaide Play · 3 Game 3D · 36 Buku Best-Seller</span>
+          <span>Semuaide GitHub · 5 Game 3D · 36 Buku Best-Seller</span>
         </div>
       </footer>
     </section>
