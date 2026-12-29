@@ -97,7 +97,7 @@ function Feature({ progress }: { progress: Progress }) {
               <button type="button" className={alive ? "on" : ""} aria-pressed={alive} onClick={() => setAlive(true)}>Hidup</button>
             </div>
           </div>
-          <h2 id="feature-title" className="display">Sembilan belas dunia.<br />Satu rak buku.</h2>
+          <h2 id="feature-title" className="display">Tujuh belas dunia.<br />Satu rak buku.</h2>
           <p className="feature-note">Bukan cuma main. Setiap ronde, menang atau kalah, meninggalkan buku di rak yang sama. Nyalakan untuk melihatnya bergerak.</p>
         </div>
 
@@ -162,7 +162,7 @@ function Games({ progress }: { progress: Progress }) {
         <div className="games-head">
           <span className="kicker mono">03 — DAFTAR GAME ({GAMES.length} GAME)</span>
           <h2 id="games-title" className="display">Pilih duniamu.</h2>
-          <p className="sub-dark">Satu ketuk langsung main di browser. Jelajahi 9 game Horor 3D adaptif, aksi arkade 3D dan pixel art, hingga diorama santai—semuanya membuka rak buku best-seller.</p>
+          <p className="sub-dark">Satu ketuk langsung main di browser. Jelajahi 6 game Horor 3D adaptif, aksi arkade 3D dan pixel art, hingga diorama santai—semuanya membuka rak buku best-seller.</p>
           <div className="game-filters" role="tablist" aria-label="Filter kategori game">
             {GAME_CATEGORIES.map((c) => (
               <button
@@ -389,7 +389,7 @@ function FinalCta() {
       </div>
       <footer className="footer">
         <div className="wrap footer-inner">
-          <span>Semuaide GitHub · {GAMES.length} Game · 9 Horor Adaptif · Rak Buku Best-Seller</span>
+          <span>Semuaide GitHub · {GAMES.length} Game · 6 Horor Adaptif · Rak Buku Best-Seller</span>
         </div>
       </footer>
     </section>

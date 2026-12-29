@@ -81,7 +81,6 @@ const ADAPTERS: Record<string, Adapter> = {
   "kaze-pedang-angin": arrayAdapter("kaze-pustaka-v1-tema"),
   elemora: elemoraAdapter,
   bombgo: bombgoAdapter,
-  "ksatria-bara": objectAdapter("ksatria-bara-adaptive-v1", "unlocked"),
   "sora-drift": arrayAdapter("sora-pustaka-v1-tema"),
   "galaksi-helix-3d": arrayAdapter("galaksi-pustaka-v1-tema"),
   "arkade-awan": arrayAdapter("perpustakaan-awan-v1-tema"),
@@ -94,9 +93,6 @@ const ADAPTERS: Record<string, Adapter> = {
   "stasiun-terakhir": arrayAdapter("stasiun-pustaka-v1"),
   duel: objectAdapter("jagoan-nusantara-save-v1", "unlockedBooks"),
   "kaset-99": arrayAdapter("kaset99-pustaka-v1"),
-  "rumah-wayang": objectAdapter("wayang-adaptive-v1", "unlocked"),
-  "kapal-selam-nadir": arrayAdapter("nadir-pustaka-v1"),
-  "sinyal-777": objectAdapter("sinyal777-pustaka-v1", "unlockedIds"),
   "lantai-b3": arrayAdapter("lantaib3-pustaka-v1"),
 };
 
