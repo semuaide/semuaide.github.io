@@ -38,6 +38,20 @@ function readElemoraIds(): number[] {
   }
 }
 
+/** BOMBGO keeps unlocked books, including consolation rewards, in unlockedBooks. */
+const BOMBGO_BOOK_MAP: Record<number, number> = {"1": 1, "2": 4, "3": 5, "4": 11, "5": 55, "6": 56, "7": 6, "8": 2, "9": 9, "10": 24, "11": 12, "12": 14, "13": 26, "14": 3, "15": 7, "16": 15, "17": 57, "18": 58, "19": 36, "20": 34};
+function readBombgoIds(): number[] {
+  try {
+    const raw = localStorage.getItem("bombgo_save_v1");
+    if (!raw) return [];
+    const save = JSON.parse(raw) as { unlockedBooks?: unknown };
+    const all = Array.isArray(save?.unlockedBooks) ? save.unlockedBooks : [];
+    return [...new Set(all.map((x) => BOMBGO_BOOK_MAP[Number(x)]).filter((x): x is number => VALID_IDS.has(x)))];
+  } catch {
+    return [];
+  }
+}
+
 export interface Progress {
   /** game id -> unlocked book ids */
   byGame: Record<string, number[]>;
@@ -50,7 +64,7 @@ export function readProgress(): Progress {
   const byGame: Record<string, number[]> = {};
   const sources: Record<number, string[]> = {};
   for (const g of GAMES) {
-    const ids = g.id === "elemora" ? readElemoraIds() : readIds(g.storageKey);
+    const ids = g.id === "elemora" ? readElemoraIds() : g.id === "bombgo" ? readBombgoIds() : readIds(g.storageKey);
     byGame[g.id] = ids;
     for (const id of ids) {
       (sources[id] ||= []).push(g.id);

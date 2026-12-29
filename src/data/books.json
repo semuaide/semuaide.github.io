@@ -2104,5 +2104,141 @@
     "takeaway": ""
    }
   ]
+ },
+ {
+  "id": 55,
+  "title": "The Art of War",
+  "author": "Sun Tzu",
+  "category": "Bisnis & Kepemimpinan",
+  "summary": "Risalah strategi militer klasik Tiongkok yang prinsipnya tetap relevan untuk bisnis, negosiasi, dan manajemen modern. Sun Tzu menekankan bahwa kemenangan tertinggi adalah menaklukkan tantangan melalui perencanaan matang tanpa pertempuran sia-sia.",
+  "chapters": [
+   {
+    "title": "Bab 1: Perencanaan dan Kalkulasi",
+    "summary": "Setiap misi besar harus dihitung matang dari sisi kepemimpinan, sumber daya, medan, serta disiplin sebelum langkah pertama diambil.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Efisiensi Sumber Daya",
+    "summary": "Konflik yang berlarut-larut menguras tenaga dan logistik; strategi yang cerdas mengutamakan kecepatan dan efisiensi hasil.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Menyerang dengan Strategi",
+    "summary": "Kemenangan terbaik adalah memecah rencana lawan sejak awal dan mengenal kekuatan maupun kelemahan kedua belah pihak.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Posisi Tak Terkalahkan dan Momentum",
+    "summary": "Pastikan pertahanan sendiri solid terlebih dahulu, lalu tunggu celah momentum yang tepat untuk melangkah maju.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Adaptasi Medan dan Intelijen",
+    "summary": "Seperti air yang mengalir menghindari tempat tinggi, pemimpin bijak menyesuaikan taktik dengan perubahan medan dan informasi akurat.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 56,
+  "title": "Think and Grow Rich",
+  "author": "Napoleon Hill",
+  "category": "Pengembangan Diri",
+  "summary": "Hasil wawancara Napoleon Hill selama lebih dari 20 tahun terhadap ratusan tokoh sukses dunia. Buku ini merumuskan 13 prinsip pencapaian, mulai dari hasrat yang membara, perencanaan terorganisir, hingga kekuatan kelompok Mastermind.",
+  "chapters": [
+   {
+    "title": "Bab 1: Hasrat Sebagai Titik Awal",
+    "summary": "Keinginan biasa tidak cukup; tuliskan tujuan pasti, apa yang rela dikorbankan, dan rencana konkret untuk mencapainya.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Keyakinan dan Pengetahuan Khusus",
+    "summary": "Pengetahuan umum baru bernilai ketika diorganisasikan menjadi rencana tindakan untuk memecahkan masalah nyata.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Imajinasi dan Perencanaan Terorganisir",
+    "summary": "Ubah ide menjadi langkah operasional yang terukur; jika rencana pertama gagal, perbaiki rencananya tanpa membuang tujuan.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Keputusan Cepat dan Ketekunan",
+    "summary": "Orang sukses mengambil keputusan tegas dan bertahan melewati penolakan sementara yang biasanya membuat orang lain menyerah.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Kekuatan Mastermind",
+    "summary": "Bekerja sama secara harmonis dengan orang-orang berkeahlian saling melengkapi akan melipatgandakan kapasitas eksekusi.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 57,
+  "title": "Treasure Island",
+  "author": "Robert Louis Stevenson",
+  "category": "Petualangan & Alam",
+  "summary": "Kisah petualangan klasik Jim Hawkins yang menemukan peta harta karun Kapten Flint dan berlayar dengan kapal Hispaniola. Berhadapan dengan bajak laut karismatik Long John Silver, Jim tumbuh dari bocah polos menjadi pemberani yang cerdik.",
+  "chapters": [
+   {
+    "title": "Bab 1: Pelaut Tua dan Peti Laut",
+    "summary": "Billy Bones membawa peti rahasia ke penginapan keluarga Jim. Setelah serangan bajak laut, Jim menemukan peta Pulau Harta.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Pelayaran Hispaniola",
+    "summary": "Squire Trelawney dan Dr. Livesey menyiapkan kapal ekspedisi, dengan koki berkaki satu Long John Silver sebagai kru utama.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Rahasia di Tong Apel",
+    "summary": "Secara tak sengaja Jim mendengar rencana pemberontakan Silver dan segera memperingatkan kapten kapal.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Benteng Kayu dan Ben Gunn",
+    "summary": "Di pulau, Jim bertemu pelaut terdampar Ben Gunn sementara kubu kapten bertahan mati-matian melawan kepungan bajak laut.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Harta di Gua dan Pulang",
+    "summary": "Ternyata Ben Gunn sudah memindahkan peti emas ke guanya. Jim dan rekan-rekannya pulang membawa harta serta pengalaman tak terlupakan.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 58,
+  "title": "The Count of Monte Cristo",
+  "author": "Alexandre Dumas",
+  "category": "Cerita Bermakna",
+  "summary": "Edmond Dantès, pelaut muda yang difitnah dan dipenjara 14 tahun di Château d'If, berhasil melarikan diri dan menemukan harta karun legendaris di Pulau Monte Cristo. Ia kembali ke Paris dengan identitas baru untuk menegakkan keadilan.",
+  "chapters": [
+   {
+    "title": "Bab 1: Fitnah di Marseille",
+    "summary": "Iri hati tiga rekannya membuat Edmond ditangkap tepat di hari pernikahannya dengan Mercédès tanpa pengadilan adil.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Guru di Balik Tembok Penjara",
+    "summary": "Abbé Faria mengajari Edmond sains, bahasa, strategi, sekaligus membongkar siapa dalang pengkhianatan serta peta harta Monte Cristo.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Pelarian dan Harta Karun",
+    "summary": "Menyamar dalam karung jenazah, Edmond lolos ke laut, diselamatkan penyelundup, lalu menemukan gua penuh emas dan permata.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Sang Count di Paris",
+    "summary": "Dengan kekayaan luar biasa dan kecerdasan tajam, ia membalas kebaikan sahabat lama sekaligus membongkar kejahatan para pengkhianat.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Menunggu dan Berharap",
+    "summary": "Di akhir kisahnya, Edmond menyadari bahwa kebijaksanaan tertinggi manusia terangkum dalam dua kata: menunggu dan berharap.",
+    "takeaway": ""
+   }
+  ]
  }
 ]

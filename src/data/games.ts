@@ -1,5 +1,5 @@
 /**
- * Katalog game portal Semuaide GitHub (20 Game).
+ * Katalog game portal Semuaide GitHub (21 Game).
  * Untuk menambah game baru: cukup tambahkan satu entri di GAMES.
  * Urutan entri = urutan kartu di beranda dan urutan pill progres gabungan.
  * storageKey harus sama dengan kunci localStorage yang dipakai game itu
@@ -84,6 +84,23 @@ export const GAMES: GameInfo[] = [
     accent: "#ff9f43",
     accentDeep: "#7b4bd6",
     tint: "#fff4e8",
+  },
+  {
+    id: "bombgo",
+    name: "BOMBGO",
+    shortName: "BOMBGO",
+    category: "Aksi & Arkade",
+    bookTotal: 20,
+    url: "https://semuaide.github.io/bombgo/",
+    storageKey: "bombgo_save_v1",
+    image: "./games/bombgo.jpg",
+    imageWebp: "./games/bombgo.webp",
+    imageAlt: "Pahlawan chibi piksel BOMBGO membawa bom dan melawan boss raksasa",
+    hook: "Kumpulkan pahlawan bomber chibi, hancurkan peti harta secara otomatis, dan kalahkan boss di 30 peta untuk membuka 20 buku.",
+    pills: ["Piksel 16-Bit", "Bomber Otomatis", "30 Peta"],
+    accent: "#f6c945",
+    accentDeep: "#3659b8",
+    tint: "#fff8df",
   },
   {
     id: "ksatria-bara",
