@@ -1,59 +1,134 @@
 import { useCallback, useEffect, useState } from "react";
 import { GAMES } from "./data/games";
 import { BOOKS } from "./data/books";
+import { GAME_BOOK_MAP } from "./data/gameBooks";
 
 const VALID_IDS = new Set(BOOKS.map((b) => b.id));
 
-/** Each game stores a JSON array of unlocked book ids, e.g. [1, 4, 12]. */
-export function readIds(key: string): number[] {
+/**
+ * Setiap game menyimpan buku yang terbuka dengan kunci dan formatnya sendiri.
+ * Adapter di bawah membaca format asli tiap game dan mengembalikan id buku
+ * milik game itu sendiri (angka atau teks). Id tersebut lalu dipetakan ke rak
+ * gabungan lewat GAME_BOOK_MAP, yang disusun berdasarkan judul dan penulis.
+ */
+type LocalId = string;
+type Adapter = () => LocalId[];
+
+function readJson(key: string): unknown {
   try {
     const raw = localStorage.getItem(key);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    const ids = parsed
-      .map((x) => (typeof x === "string" && /^\d+$/.test(x) ? Number(x) : x))
-      .filter((x): x is number => typeof x === "number" && VALID_IDS.has(x));
-    return [...new Set(ids)];
+    if (!raw) return null;
+    return JSON.parse(raw) as unknown;
   } catch {
-    return [];
+    return null;
   }
 }
 
-/** ELEMORA keeps unlocked books inside its own save object, with its own book ids. */
-const ELEMORA_BOOK_MAP: Record<number, number> = {"1": 37, "2": 38, "3": 39, "4": 40, "5": 41, "6": 18, "7": 42, "8": 43, "9": 44, "10": 45, "11": 46, "12": 47, "13": 48, "14": 17, "15": 49, "16": 50, "17": 51, "18": 52, "19": 53, "20": 54};
-
-function readElemoraIds(): number[] {
-  try {
-    const raw = localStorage.getItem("elemora_save_v1");
-    if (!raw) return [];
-    const save = JSON.parse(raw) as { unlockedBookIds?: unknown; consolationBookIds?: unknown };
-    const all = [
-      ...(Array.isArray(save?.unlockedBookIds) ? save.unlockedBookIds : []),
-      ...(Array.isArray(save?.consolationBookIds) ? save.consolationBookIds : []),
-    ];
-    return [...new Set(all.map((x) => ELEMORA_BOOK_MAP[Number(x)]).filter((x): x is number => VALID_IDS.has(x)))];
-  } catch {
-    return [];
+/** Ubah daftar id (angka atau teks) menjadi daftar teks yang unik. */
+function toIds(value: unknown): LocalId[] {
+  if (!Array.isArray(value)) return [];
+  const out: LocalId[] = [];
+  for (const x of value) {
+    if (typeof x === "number" && Number.isFinite(x)) out.push(String(x));
+    else if (typeof x === "string" && x.trim() !== "") out.push(x.trim());
   }
+  return [...new Set(out)];
 }
 
-/** BOMBGO keeps unlocked books, including consolation rewards, in unlockedBooks. */
-const BOMBGO_BOOK_MAP: Record<number, number> = {"1": 1, "2": 4, "3": 5, "4": 11, "5": 55, "6": 56, "7": 6, "8": 2, "9": 9, "10": 24, "11": 12, "12": 14, "13": 26, "14": 3, "15": 7, "16": 15, "17": 57, "18": 58, "19": 36, "20": 34};
-function readBombgoIds(): number[] {
+/** Simpanan berupa array id langsung, mis. [1, 4] atau ["01", "02"]. */
+function arrayAdapter(key: string): Adapter {
+  return () => toIds(readJson(key));
+}
+
+/** Simpanan berupa objek dengan satu properti berisi daftar id. */
+function objectAdapter(key: string, field: string): Adapter {
+  return () => {
+    const save = readJson(key);
+    if (!save || typeof save !== "object" || Array.isArray(save)) return [];
+    return toIds((save as Record<string, unknown>)[field]);
+  };
+}
+
+/** Pemburu Bayangan menyimpan array id teks; versi lama memakai objek { unlockedIds }. */
+function pemburuAdapter(): LocalId[] {
+  const save = readJson("pemburu-bayangan-books-v1");
+  if (Array.isArray(save)) return toIds(save);
+  if (save && typeof save === "object") return toIds((save as Record<string, unknown>).unlockedIds);
+  return [];
+}
+
+/** ELEMORA menyimpan buku kemenangan dan buku hiburan (saat kalah) secara terpisah. */
+function elemoraAdapter(): LocalId[] {
+  const save = readJson("elemora_save_v1");
+  if (!save || typeof save !== "object" || Array.isArray(save)) return [];
+  const s = save as Record<string, unknown>;
+  return [...new Set([...toIds(s.unlockedBookIds), ...toIds(s.consolationBookIds)])];
+}
+
+/**
+ * BOMBGO memberi buku awal (id 1) sejak awal, bahkan sebelum ada simpanan.
+ * Jika daftar unlockedBooks kosong, game juga memakai buku awal itu.
+ */
+function bombgoAdapter(): LocalId[] {
+  const save = readJson("bombgo_save_v1");
+  if (!save || typeof save !== "object" || Array.isArray(save)) return ["1"];
+  const ids = toIds((save as Record<string, unknown>).unlockedBooks);
+  return ids.length ? ids : ["1"];
+}
+
+const ADAPTERS: Record<string, Adapter> = {
+  "neo-tokyo-survivor": arrayAdapter("neo-archive-v1-tema"),
+  "kaze-pedang-angin": arrayAdapter("kaze-pustaka-v1-tema"),
+  elemora: elemoraAdapter,
+  bombgo: bombgoAdapter,
+  "ksatria-bara": objectAdapter("ksatria-bara-adaptive-v1", "unlocked"),
+  "sora-drift": arrayAdapter("sora-pustaka-v1-tema"),
+  "galaksi-helix-3d": arrayAdapter("galaksi-pustaka-v1-tema"),
+  "arkade-awan": arrayAdapter("perpustakaan-awan-v1-tema"),
+  "ronin-neon": arrayAdapter("ronin-neon-books-v1"),
+  "kapal-samudra": arrayAdapter("kapal-samudra-pustaka-v1"),
+  "lonceng-batu": arrayAdapter("lonceng-pustaka-v1"),
+  "pemburu-bayangan": pemburuAdapter,
+  "koridor-404": arrayAdapter("koridor404-pustaka-v1"),
+  "petualangan-angka": arrayAdapter("angka-pustaka-v1"),
+  "stasiun-terakhir": arrayAdapter("stasiun-pustaka-v1"),
+  duel: objectAdapter("jagoan-nusantara-save-v1", "unlockedBooks"),
+  "kaset-99": arrayAdapter("kaset99-pustaka-v1"),
+  "rumah-wayang": objectAdapter("wayang-adaptive-v1", "unlocked"),
+  "kapal-selam-nadir": arrayAdapter("nadir-pustaka-v1"),
+  "sinyal-777": objectAdapter("sinyal777-pustaka-v1", "unlockedIds"),
+  "lantai-b3": arrayAdapter("lantaib3-pustaka-v1"),
+};
+
+/** Id buku game -> id rak portal. Id teks angka seperti "01" juga dicoba sebagai "1". */
+function mapLocalId(gameId: string, local: LocalId): number | undefined {
+  const map = GAME_BOOK_MAP[gameId];
+  if (!map) return undefined;
+  if (local in map) return map[local];
+  if (/^\d+$/.test(local)) {
+    const n = String(Number(local));
+    if (n in map) return map[n];
+  }
+  return undefined;
+}
+
+export function readGameBooks(gameId: string): number[] {
+  const adapter = ADAPTERS[gameId];
+  if (!adapter) return [];
+  let local: LocalId[] = [];
   try {
-    const raw = localStorage.getItem("bombgo_save_v1");
-    if (!raw) return [];
-    const save = JSON.parse(raw) as { unlockedBooks?: unknown };
-    const all = Array.isArray(save?.unlockedBooks) ? save.unlockedBooks : [];
-    return [...new Set(all.map((x) => BOMBGO_BOOK_MAP[Number(x)]).filter((x): x is number => VALID_IDS.has(x)))];
+    local = adapter();
   } catch {
     return [];
   }
+  const ids = local
+    .map((x) => mapLocalId(gameId, x))
+    .filter((x): x is number => typeof x === "number" && VALID_IDS.has(x));
+  return [...new Set(ids)];
 }
 
 export interface Progress {
-  /** game id -> unlocked book ids */
+  /** game id -> unlocked portal book ids */
   byGame: Record<string, number[]>;
   /** book id -> game ids that unlocked it */
   sources: Record<number, string[]>;
@@ -64,7 +139,7 @@ export function readProgress(): Progress {
   const byGame: Record<string, number[]> = {};
   const sources: Record<number, string[]> = {};
   for (const g of GAMES) {
-    const ids = g.id === "elemora" ? readElemoraIds() : g.id === "bombgo" ? readBombgoIds() : readIds(g.storageKey);
+    const ids = readGameBooks(g.id);
     byGame[g.id] = ids;
     for (const id of ids) {
       (sources[id] ||= []).push(g.id);

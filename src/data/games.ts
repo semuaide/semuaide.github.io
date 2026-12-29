@@ -2,8 +2,10 @@
  * Katalog game portal Semuaide GitHub (21 Game).
  * Untuk menambah game baru: cukup tambahkan satu entri di GAMES.
  * Urutan entri = urutan kartu di beranda dan urutan pill progres gabungan.
- * storageKey harus sama dengan kunci localStorage yang dipakai game itu
- * untuk menyimpan daftar id buku yang sudah terbuka (array angka JSON).
+ * storageKey adalah kunci localStorage yang dipakai game itu untuk menyimpan bukunya.
+ * Format tiap game berbeda (array angka, array teks, atau objek); pembacaannya
+ * ditangani per game di src/progress.ts, lalu id buku game dipetakan ke rak
+ * gabungan lewat src/data/gameBooks.ts.
  */
 export type GameCategory = "Horor 3D" | "Aksi & Arkade" | "Santai & Puzzle";
 
@@ -41,7 +43,7 @@ export const GAMES: GameInfo[] = [
     category: "Aksi & Arkade",
     bookTotal: 26,
     url: "https://semuaide.github.io/neo-tokyo-survivor/",
-    storageKey: "neo-archive-v1",
+    storageKey: "neo-archive-v1-tema",
     image: "./games/neo-tokyo-survivor.jpg",
     imageWebp: "./games/neo-tokyo-survivor.webp",
     imageAlt: "Cuplikan permainan Neo-Tokyo Survivor di arena neon",
@@ -58,7 +60,7 @@ export const GAMES: GameInfo[] = [
     category: "Aksi & Arkade",
     bookTotal: 25,
     url: "https://semuaide.github.io/kaze-pedang-angin/",
-    storageKey: "kaze-pustaka-v1",
+    storageKey: "kaze-pustaka-v1-tema",
     image: "./kaze-preview.jpg",
     imageWebp: "./kaze-preview.webp",
     imageAlt: "Cuplikan sling-dash KAZE: Pedang Angin di arena kuil senja",
@@ -126,7 +128,7 @@ export const GAMES: GameInfo[] = [
     category: "Santai & Puzzle",
     bookTotal: 25,
     url: "https://semuaide.github.io/sora-drift/",
-    storageKey: "sora-pustaka-v1",
+    storageKey: "sora-pustaka-v1-tema",
     image: "./sora-drift-preview.jpg",
     imageWebp: "./sora-drift-preview.webp",
     imageAlt: "Cuplikan terbang menembus Cincin Angin di lautan awan Sora Drift",
@@ -143,7 +145,7 @@ export const GAMES: GameInfo[] = [
     category: "Aksi & Arkade",
     bookTotal: 26,
     url: "https://semuaide.github.io/galaksi-helix-3d/",
-    storageKey: "galaksi-pustaka-v1",
+    storageKey: "galaksi-pustaka-v1-tema",
     image: "./games/galaksi-helix-3d.jpg",
     imageWebp: "./games/galaksi-helix-3d.webp",
     imageAlt: "Cuplikan permainan Galaksi Helix 3D di menara orbit",
@@ -160,7 +162,7 @@ export const GAMES: GameInfo[] = [
     category: "Aksi & Arkade",
     bookTotal: 30,
     url: "https://semuaide.github.io/arkade-awan/",
-    storageKey: "perpustakaan-awan-v1",
+    storageKey: "perpustakaan-awan-v1-tema",
     image: "./games/arkade-awan.jpg",
     imageWebp: "./games/arkade-awan.webp",
     imageAlt: "Cuplikan permainan Arkade Awan di pulau langit",
@@ -334,7 +336,7 @@ export const GAMES: GameInfo[] = [
     category: "Horor 3D",
     bookTotal: 18,
     url: "https://semuaide.github.io/rumah-wayang/",
-    storageKey: "wayang-pustaka-v1",
+    storageKey: "wayang-adaptive-v1",
     image: "./games/rumah-wayang.jpg",
     imageWebp: "./games/rumah-wayang.webp",
     imageAlt: "Cuplikan horor folklor Jawa joglo berkabut Rumah Wayang 3D",
