@@ -57,9 +57,9 @@ function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="wrap hero-copy">
-        <span className="badge-line">ARKADE 3D GAMES</span>
+        <span className="badge-line">{GAMES.length} GAME · 3 KATEGORI</span>
         <h1 id="hero-title" className="display">Main seru.<br />Pulang bawa buku.</h1>
-        <p className="sub">Masuk ke dunia game 3D langsung dari browser tanpa instal. Setiap ronde yang kamu mainkan membuka ringkasan buku best-seller dunia lengkap dengan sampul aslinya.</p>
+        <p className="sub">Mainkan {GAMES.length} game langsung dari browser tanpa instal. Setiap ronde membuka ringkasan buku best-seller dunia lengkap dengan sampul aslinya.</p>
         <div className="cta-bar">
           <span className="cta-label"><span className="mono">01</span><i aria-hidden>·</i>{NEO.name}</span>
           <a className="cta-btn" href={NEO.url}>Main Sekarang <Icon n="arrow" s={17} /></a>
@@ -97,7 +97,7 @@ function Feature({ progress }: { progress: Progress }) {
               <button type="button" className={alive ? "on" : ""} aria-pressed={alive} onClick={() => setAlive(true)}>Hidup</button>
             </div>
           </div>
-          <h2 id="feature-title" className="display">Tujuh belas dunia.<br />Satu rak buku.</h2>
+          <h2 id="feature-title" className="display">{GAMES.length} dunia.<br />Satu rak buku.</h2>
           <p className="feature-note">Bukan cuma main. Setiap ronde, menang atau kalah, meninggalkan buku di rak yang sama. Nyalakan untuk melihatnya bergerak.</p>
         </div>
 
@@ -160,11 +160,11 @@ function Games({ progress }: { progress: Progress }) {
     <section className="games" id="game" aria-labelledby="games-title">
       <div className="wrap">
         <div className="games-head">
-          <span className="kicker mono">03 — DAFTAR GAME ({GAMES.length} GAME)</span>
+          <span className="kicker mono">03 — DAFTAR {GAMES.length} GAME</span>
           <h2 id="games-title" className="display">Pilih duniamu.</h2>
-          <p className="sub-dark">Satu ketuk langsung main di browser. Jelajahi 6 game Horor 3D adaptif, aksi arkade 3D dan pixel art, hingga diorama santai—semuanya membuka rak buku best-seller.</p>
+          <p className="sub-dark">Pilih salah satu dari {GAMES.length} game dan langsung main di browser: {counts["Aksi & Arkade"] ?? 0} game Aksi &amp; Arkade, {counts["Horor 3D"] ?? 0} game Horor 3D, dan {counts["Santai & Puzzle"] ?? 0} game Santai &amp; Puzzle.</p>
           <div className="game-filters" role="tablist" aria-label="Filter kategori game">
-            {GAME_CATEGORIES.map((c) => (
+            {GAME_CATEGORIES.filter((c) => (counts[c] ?? 0) > 0).map((c) => (
               <button
                 key={c}
                 type="button"
@@ -178,7 +178,7 @@ function Games({ progress }: { progress: Progress }) {
             ))}
           </div>
         </div>
-        <div className="cards">
+        <div className={"cards" + (activeCat !== "Semua" && visibleGames.length <= 2 ? " cards-small" : "")}>
           {visibleGames.map((g) => {
             const globalIdx = GAMES.indexOf(g);
             return (
@@ -186,7 +186,12 @@ function Games({ progress }: { progress: Progress }) {
             );
           })}
         </div>
-        <p className="soon mono">+ {GAMES.length} GAME SIAP DIMAINKAN · KOLEKSI TERUS BERTAMBAH</p>
+        <div className="games-end">
+          <p className="soon mono" aria-live="polite">{activeCat === "Semua" ? GAMES.length + " GAME SIAP DIMAINKAN" : "MENAMPILKAN " + visibleGames.length + " DARI " + GAMES.length + " GAME · " + activeCat.toUpperCase()}</p>
+          {activeCat !== "Semua" && (
+            <button type="button" className="gf-pill" onClick={() => setActiveCat("Semua")}>Lihat semua {GAMES.length} game</button>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -232,9 +237,9 @@ function Shelf({ progress, onRead }: { progress: Progress; onRead: (b: Book) => 
     <section className="rak" id="rak" aria-labelledby="rak-title">
       <div className="wrap">
         <div className="rak-intro">
-          <span className="kicker mono light">04 — PUSTAKA</span>
+          <span className="kicker mono light">04 — PUSTAKA ({BOOKS.length} BUKU)</span>
           <h2 id="rak-title" className="display">Rak Buku Gabungan.</h2>
-          <p className="sub">Semua buku yang kamu buka dari seluruh {GAMES.length} game terkumpul di satu rak.</p>
+          <p className="sub">Koleksi ini berisi {BOOKS.length} buku. Buku yang kamu buka dari {GAMES.length} game yang tersedia otomatis muncul di rak ini.</p>
         </div>
 
         <div className="window">
@@ -253,12 +258,22 @@ function Shelf({ progress, onRead }: { progress: Progress; onRead: (b: Book) => 
               <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={opened} aria-label={`${opened} dari ${total} buku terbuka`}>
                 <span style={{ width: `${Math.max(pct, opened > 0 ? 4 : 0)}%` }} />
               </div>
-              <div className="breakdown">
-                {GAMES.map((g) => (
-                  <span key={g.id} className="pill-count" style={{ ["--accent" as string]: g.accent }}>
-                    <i />{g.shortName}<b className="mono">{progress.byGame[g.id]?.length ?? 0}</b>
-                  </span>
-                ))}
+              <div className="breakdown-groups">
+                {GAME_CATEGORIES.filter((c): c is GameCategory => c !== "Semua" && GAMES.some((g) => g.category === c)).map((c) => {
+                  const group = GAMES.filter((g) => g.category === c);
+                  return (
+                    <div className="breakdown-group" key={c}>
+                      <h3 className="breakdown-title mono">{c} <span>{group.length} game</span></h3>
+                      <div className="breakdown">
+                        {group.map((g) => (
+                          <span key={g.id} className="pill-count" style={{ ["--accent" as string]: g.accent }}>
+                            <i />{g.shortName}<b className="mono">{progress.byGame[g.id]?.length ?? 0}</b>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -275,7 +290,7 @@ function Shelf({ progress, onRead }: { progress: Progress; onRead: (b: Book) => 
             </div>
 
             <div className="cats" aria-label="Filter kategori">
-              {["Semua", ...CATEGORIES].map((c) => (
+              {["Semua", ...CATEGORIES.filter((category) => BOOKS.some((b) => b.category === category))].map((c) => (
                 <button key={c} className={"cat" + (cat === c ? " on" : "")} onClick={() => setCat(c)}>{c}</button>
               ))}
             </div>
@@ -389,7 +404,7 @@ function FinalCta() {
       </div>
       <footer className="footer">
         <div className="wrap footer-inner">
-          <span>Semuaide GitHub · {GAMES.length} Game · 6 Horor Adaptif · Rak Buku Best-Seller</span>
+          <span>Semuaide GitHub · {GAMES.length} Game · {GAMES.filter((g) => g.category === "Horor 3D").length} Horor Adaptif · {BOOKS.length} Buku</span>
         </div>
       </footer>
     </section>
