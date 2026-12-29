@@ -1402,5 +1402,707 @@
     "takeaway": "Kemenangan pun memiliki harga yang harus ditimbang."
    }
   ]
+ },
+ {
+  "id": 37,
+  "title": "Life of Pi",
+  "author": "Yann Martel",
+  "category": "Petualangan & Alam",
+  "summary": "Pi Patel, remaja putra pemilik kebun binatang di Pondicherry, menjadi satu-satunya manusia yang selamat dari tenggelamnya kapal kargo di Samudra Pasifik. Selama 227 hari ia terombang-ambing di sekoci bersama seekor harimau Bengal bernama Richard Parker, belajar bertahan hidup melalui kecerdikan, ketenangan, dan keyakinan.",
+  "chapters": [
+   {
+    "title": "Bab 1: Kebun Binatang Pondicherry",
+    "summary": "Pi tumbuh besar mengamati perilaku hewan di kebun binatang ayahnya. Ia mempelajari batas teritori satwa liar serta pelajaran keras bahwa harimau bukanlah sahabat mainan, melainkan makhluk dengan naluri bertahan hidup yang kuat.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Pelayaran Menuju Kanada",
+    "summary": "Keluarga Pi memutuskan pindah ke Kanada bersama sebagian hewan koleksi mereka dengan kapal Tsimtsum. Di tengah badai hebat Samudra Pasifik, kapal tenggelam dan memisahkan Pi dari seluruh keluarganya dalam sekejap.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Sekoci dan Richard Parker",
+    "summary": "Pi menyadari ia berbagi sekoci sempit dengan seekor hyena, zebra terluka, orangutan, dan harimau Bengal seberat 200 kilogram bernama Richard Parker. Setelah rantai alam berlaku, tinggal Pi dan sang harimau yang tersisa.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Rakit dan Peluit Pelatih",
+    "summary": "Dengan memanfaatkan buku panduan bertahan hidup, Pi merakit pelampung darurat di belakang sekoci. Menggunakan peluit dan teknik pemberian makan, ia perlahan menetapkan batas teritori agar Richard Parker mengakuinya sebagai pemimpin alfa.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Pulau Alga Karnivora",
+    "summary": "Dalam kondisi hampir menyerah, mereka terdampar di pulau terapung penuh alga manis dan meerkat. Namun Pi menemukan fakta mengerikan bahwa pulau itu menjadi asam di malam hari, memaksanya kembali berlayar demi keselamatan.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Pantai Meksiko dan Dua Kisah",
+    "summary": "Sekoci akhirnya mencapai pesisir Meksiko dan Richard Parker menghilang ke hutan tanpa menoleh. Saat diwawancarai penyidik kapal, Pi menawarkan dua versi kisah—menunjukkan kekuatan imajinasi dan harapan dalam menghadapi tragedi.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "title": "Animal Farm",
+  "author": "George Orwell",
+  "category": "Fabel Klasik",
+  "summary": "Di Peternakan Manor, para hewan yang lelah dieksploitasi oleh Pak Jones bangkit melakukan pemberontakan demi menciptakan masyarakat setara. Namun perlahan, kekuasaan babi bernama Napoleon mengubah cita-cita mulia itu menjadi tirani baru yang mencerminkan bahaya korupsi kekuasaan.",
+  "chapters": [
+   {
+    "title": "Bab 1: Mimpi Old Major",
+    "summary": "Babi tua bijaksana Old Major mengumpulkan seluruh hewan di lumbung untuk menyampaikan visi tentang dunia tanpa penindasan manusia. Ia mengajarkan lagu 'Beasts of England' sebagai simbol persatuan.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Pemberontakan Peternakan",
+    "summary": "Setelah Pak Jones lalai memberi makan, para hewan mengusirnya dan mengganti nama tempat itu menjadi Peternakan Hewan. Mereka menuliskan Tujuh Perintah Animalisme di dinding lumbung sebagai hukum dasar.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Kerja Keras dan Kincir Angin",
+    "summary": "Hasil panen awal sangat melimpah berkat kerja keras Boxer si kuda yang setia. Snowball mengusulkan pembangunan kincir angin demi listrik dan keringanan kerja, namun Napoleon menentangnya dengan diam-diam melatih anjing penjaga.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Pengusiran Snowball",
+    "summary": "Pada rapat penentuan kincir angin, Napoleon mengerahkan sembilan anjing ganas untuk mengusir Snowball dari peternakan. Sejak saat itu, segala keputusan diambil sepihak oleh para babi.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Perubahan Tujuh Perintah",
+    "summary": "Squealer, juru bicara Napoleon, lihai memelintir fakta setiap kali para babi melanggar aturan—mulai dari tidur di ranjang hingga berdagang dengan manusia. Ketika kincir angin roboh dan Boxer kelelahan, pengorbanannya dikhianati.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Wajah yang Tak Lagi Berbeda",
+    "summary": "Bertahun-tahun kemudian, Tujuh Perintah menyusut menjadi satu kalimat: 'Semua hewan setara, tetapi sebagian lebih setara dari yang lain.' Para hewan mengintip lewat jendela dan tak lagi mampu membedakan mana babi dan mana manusia.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "title": "Charlotte's Web",
+  "author": "E. B. White",
+  "category": "Fabel & Persahabatan",
+  "summary": "Wilbur, anak babi kecil yang diselamatkan oleh gadis cilik bernama Fern, dikirim ke lumbung Paman Zuckerman. Ketika Wilbur mengetahui nasibnya yang akan disembelih, seekor laba-laba cerdas bernama Charlotte merajut kata-kata ajaib di jaringnya untuk menyelamatkan sahabatnya.",
+  "chapters": [
+   {
+    "title": "Bab 1: Penyelamatan di Pagi Hari",
+    "summary": "Fern memohon kepada ayahnya agar tidak menyembelih anak babi paling kecil yang baru lahir. Ia merawat Wilbur dengan botol susu hingga tumbuh ceria dan penuh rasa ingin tahu.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Kehidupan Baru di Lumbung",
+    "summary": "Saat Wilbur cukup besar, ia dipindahkan ke peternakan Paman Zuckerman. Awalnya Wilbur merasa kesepian sampai sebuah suara lembut menyapanya dari sudut atas pintu lumbung: Charlotte si laba-laba.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Rahasia Musim Dingin",
+    "summary": "Domba tua memberitahu Wilbur bahwa ia digemukkan untuk hidangan Natal. Wilbur panik ketakutan, namun Charlotte berjanji dengan tenang bahwa ia akan mencari cara untuk menyelamatkan nyawa sahabatnya.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Kata Ajaib di Jaring",
+    "summary": "Keesokan paginya, jaring Charlotte menampilkan tulisan 'SOME PIG' yang berkilau oleh embun. Berita keajaiban ini menyebar ke seluruh kota, membuat keluarga Zuckerman bangga dan urung menyembelih Wilbur.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Pameran Kabupaten",
+    "summary": "Charlotte terus menenun kata pujian seperti 'TERRIFIC' dan 'RADIANT', lalu ikut bersama Wilbur ke Pameran Kabupaten. Dengan bantuan tikus Templeton, Charlotte menenun kata terakhir 'HUMBLE' yang memenangkan hadiah khusus.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Warisan Persahabatan",
+    "summary": "Setelah meletakkan kantung telurnya, tenaga Charlotte habis dan ia berpulang dengan damai di pameran. Wilbur membawa pulang kantung telur itu dan menjaga anak-anak Charlotte setiap musim semi sebagai bukti persahabatan abadi.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "title": "The Jungle Book",
+  "author": "Rudyard Kipling",
+  "category": "Petualangan Rimba",
+  "summary": "Mowgli, bayi manusia yang tersesat di hutan India, diadopsi oleh kawanan serigala Seeonee. Dibimbing oleh beruang bijak Baloo dan macan kumbang Bagheera, Mowgli mempelajari Hukum Rimba sekaligus menghadapi ancaman harimau ganas Shere Khan.",
+  "chapters": [
+   {
+    "title": "Bab 1: Anak Manusia di Gua Serigala",
+    "summary": "Saat Shere Khan memburu bayi manusia, Ibu Serigala Raksha melindunginya dan menamainya Mowgli. Di Dewan Batu, Baloo dan Bagheera bersuara mendukung agar Mowgli diterima sebagai anggota kawanan.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Pelajaran Hukum Rimba",
+    "summary": "Baloo mengajari Mowgli bahasa berbagai suku hewan, etika berburu, dan kata sandi keselamatan rimba. Bagheera melatih ketangkasan serta memperingatkan tentang bahaya 'Bunga Merah' milik manusia.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Penculikan oleh Bandar-log",
+    "summary": "Kawanan monyet liar Bandar-log menculik Mowgli ke kota reruntuhan kuno. Baloo dan Bagheera meminta bantuan ular piton raksasa Kaa untuk menyelamatkan Mowgli melalui tarian hipnotis yang memukau.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Api di Dewan Batu",
+    "summary": "Saat pemimpin serigala Akela menua, Shere Khan menghasut serigala muda untuk menyingkirkan Mowgli. Mowgli mengambil bara api dari desa manusia dan memukul mundur Shere Khan, namun sadar ia harus sementara meninggalkan rimba.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Strategi Ngarai Banteng",
+    "summary": "Di desa manusia, Mowgli menjadi penggembala kerbau dan tetap mendapat kabar dari saudara serigalanya. Ia memancing Shere Khan ke dalam ngarai sempit dan melepaskan serbuan kawanan kerbau hingga harimau itu kalah.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Kembali ke Jati Diri",
+    "summary": "Setelah mengalahkan musuh bebuyutannya, Mowgli menyadari bahwa ia memiliki dua dunia: kasih sayang rimba dan kehidupan manusia. Dengan hati teguh, ia melangkah menuju masa depannya sendiri.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "title": "Watership Down",
+  "author": "Richard Adams",
+  "category": "Epik Satwa",
+  "summary": "Fiver, seekor kelinci muda yang memiliki firasat tajam, meramalkan kehancuran sarang mereka. Kakaknya, Hazel, memimpin sekelompok kecil kelinci pemberani menempuh perjalanan berbahaya melintasi pedesaan Inggris untuk membangun rumah baru di bukit Watership Down.",
+  "chapters": [
+   {
+    "title": "Bab 1: Firasat Buruk di Sandleford",
+    "summary": "Fiver melihat penglihatan ladang yang diselimuti bahaya besar. Karena kepala sarang menolak mendengarkan, Hazel meyakinkan Bigwig, Blackberry, dan beberapa kelinci lain untuk mengungsi di malam hari.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Menyeberangi Sungai dan Bahaya",
+    "summary": "Perjalanan penuh ancaman rubah, burung pemangsa, dan jalan raya. Kecerdasan Blackberry membantu rombongan menyeberangi sungai menggunakan papan kayu hanyut, menumbuhkan kepercayaan penuh pada kepemimpinan Hazel.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Sarang Cowslip yang Aneh",
+    "summary": "Mereka menemukan sarang mewah yang diberi makan manusia, namun Fiver merasakan kejanggalan. Ternyata tempat itu adalah perangkap jerat kawat; setelah menyelamatkan Bigwig dari jerat, mereka segera pergi.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Bukit Watership Down",
+    "summary": "Rombongan akhirnya tiba di perbukitan tinggi Watership Down yang aman dan subur. Mereka juga menyelamatkan burung camar bernama Kehaar, yang kelak menjadi mata-mata udara andalan mereka.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Misi ke Sarang Efrafa",
+    "summary": "Demi kelangsungan generasi baru, rombongan menyusup ke sarang militeristik Efrafa yang dipimpin Jenderal Woundwort yang kejam. Bigwig menyamar sebagai prajurit untuk membantu para kelinci betina melarikan diri.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Pertempuran Terakhir Bukit",
+    "summary": "Woundwort mengepung Watership Down dengan pasukannya. Hazel melancarkan siasat berani dengan memancing anjing peternakan ke medan tempur, mengusir Woundwort dan membawa kedamaian abadi bagi bukit baru mereka.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 42,
+  "title": "Harry Potter and the Philosopher's Stone",
+  "author": "J. K. Rowling",
+  "category": "Fantasi Sihir",
+  "summary": "Harry Potter, anak yatim piatu yang tinggal di lemari bawah tangga keluarga Dursley, mengetahui di ulang tahunnya yang kesebelas bahwa ia adalah seorang penyihir. Di Sekolah Sihir Hogwarts, ia menjalin persahabatan sejati sekaligus mengungkap misteri Batu Bertuah.",
+  "chapters": [
+   {
+    "title": "Bab 1: Surat dari Hogwarts",
+    "summary": "Ratusan burung hantu mengantar surat undangan ke Privet Drive meski Paman Vernon berusaha mencegahnya. Raksasa ramah Hagrid akhirnya datang langsung membawa Harry ke Diagon Alley untuk membeli tongkat sihir pertamanya.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Peron 9¾ dan Topi Seleksi",
+    "summary": "Di kereta Hogwarts Express, Harry berteman dengan Ron Weasley dan bertemu Hermione Granger yang cerdas. Setibanya di kastil megah Hogwarts, Topi Seleksi menempatkan ketiganya di Asrama Gryffindor.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Sapu Terbang dan Quidditch",
+    "summary": "Harry menunjukkan bakat alami terbang saat merebut Remembrall milik Neville dari Draco Malfoy. Profesor McGonagall menjadikannya Seeker termuda dalam satu abad, membawa kemenangan gemilang bagi tim Quidditch.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Misteri Lorong Lantai Tiga",
+    "summary": "Harry, Ron, dan Hermione tak sengaja menemukan anjing berkepala tiga bernama Fluffy yang menjaga pintu jebakan. Mereka menyelidiki sosok Nicolas Flamel dan Batu Bertuah yang mampu memberi keabadian.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Cermin Tarsah dan Hutan Terlarang",
+    "summary": "Dengan Jubah Gaib warisan ayahnya, Harry menemukan Cermin Tarsah yang memantulkan kerinduan terdalamnya. Di Hutan Terlarang, ia menyadari kekuatan gelap Voldemort sedang berusaha bangkit kembali.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Ujian di Ruang Bawah Tanah",
+    "summary": "Melewati tanaman jerat, kunci terbang, dan catur sihir raksasa berkat pengorbanan Ron dan kecerdasan Hermione, Harry menghadapi Profesor Quirrell seorang diri. Kasih sayang ibunya melindungi Harry dan menyelamatkan Batu Bertuah.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "title": "The Lion, the Witch and the Wardrobe",
+  "author": "C. S. Lewis",
+  "category": "Fantasi Klasik",
+  "summary": "Empat bersaudara Pevensie—Peter, Susan, Edmund, dan Lucy—menemukan pintu menuju negeri bersalju Narnia di dalam lemari pakaian tua. Bersama singa agung Aslan, mereka harus mematahkan kutukan musim dingin abadi milik Penyihir Putih Jadis.",
+  "chapters": [
+   {
+    "title": "Bab 1: Lemari Menuju Lentera",
+    "summary": "Saat bermain petak umpet di rumah Profesor Kirke, Lucy masuk ke lemari pakaian dan melangkah keluar di hutan bersalju Narnia. Ia bertemu faun ramah bernama Tuan Tumnus yang menceritakan kutukan Penyihir Putih.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Godaan Turkish Delight",
+    "summary": "Edmund menyusul ke Narnia dan bertemu Penyihir Putih yang merayunya dengan permen ajaib agar membawa ketiga saudaranya ke istana es. Awalnya Edmund merahasiakan pertemuan itu dari kakak-adiknya.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Rumah Keluarga Berang-Berang",
+    "summary": "Keempat bersaudara akhirnya masuk bersama ke Narnia dan ditampung pasangan Berang-Berang. Mereka mendengar ramalan kuno bahwa dua Putra Adam dan dua Putri Hawa akan duduk di takhta Cair Paravel saat Aslan kembali.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Pengkhianatan dan Kembalinya Musim Semi",
+    "summary": "Edmund menyelinap pergi ke istana Penyihir Putih, namun malah ditawan. Sementara itu, kedatangan Aslan mulai mencairkan salju dan membawa Father Christmas yang menghadiahkan perlengkapan penting bagi Peter, Susan, dan Lucy.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Pengorbanan di Meja Batu",
+    "summary": "Aslan menyelamatkan Edmund, tetapi sesuai Hukum Lama, nyawa pengkhianat menjadi hak Penyihir Putih. Aslan rela menyerahkan dirinya di Meja Batu, namun Sihir yang Lebih Dalam membangkitkannya kembali di pagi hari.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Pertempuran Beruna dan Empat Takhta",
+    "summary": "Aslan membebaskan para makhluk yang membatu di istana penyihir dan memimpin pasukan menuju kemenangan besar. Keempat bersaudara dinobatkan sebagai raja dan ratu Narnia sebelum akhirnya kembali lewat lemari ke dunia asal.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "title": "The Call of the Wild",
+  "author": "Jack London",
+  "category": "Petualangan Satwa",
+  "summary": "Buck, anjing peliharaan besar yang hidup nyaman di California, diculik dan dijual menjadi anjing penarik kereta salju saat Demam Emas Klondike di Yukon. Di alam liar bersalju yang keras, naluri purba nenek moyangnya perlahan bangkit.",
+  "chapters": [
+   {
+    "title": "Bab 1: Dari Lembah Hangat ke Salju",
+    "summary": "Buck yang terbiasa hidup sebagai penguasa halaman rumah Hakim Miller dikhianati tukang kebun dan dikirim ke utara. Di sana ia mempelajari kerasnya hukum pentungan dan taring sebagai aturan bertahan hidup.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Pelajaran Kereta Luncur",
+    "summary": "Dibeli oleh kurir surat Francois dan Perrault, Buck belajar bekerja dalam tim anjing penarik kereta. Ia mengamati cara menggali lubang salju untuk tidur dan bertahan dari rasa lapar di suhu ekstrem.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Duel Melawan Spitz",
+    "summary": "Spitz, anjing pemimpin tim yang licik dan kejam, melihat Buck sebagai ancaman. Setelah serangkaian ketegangan dan serangan kawanan anjing liar, Buck mengalahkan Spitz dalam duel menentukan dan menjadi pemimpin baru.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Rekor Perjalanan dan Majikan Buruk",
+    "summary": "Di bawah pimpinan Buck, tim memecahkan rekor perjalanan pos Yukon. Namun kemudian mereka dijual kepada tiga penambang amatir yang ceroboh, membuat kawanan anjing kelelahan di atas es yang mulai mencair.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Kesetiaan kepada John Thornton",
+    "summary": "John Thornton menyelamatkan Buck tepat sebelum es pecah. Untuk pertama kalinya Buck merasakan kasih sayang tulus—ia bahkan menyelamatkan Thornton dari sungai deras dan memenangkan taruhan menarik beban 1.000 pon.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Panggilan Alam Liar",
+    "summary": "Saat berburu di hutan, Buck menjalin persahabatan dengan serigala liar. Setelah tragedi menimpa kamp Thornton, ikatan terakhir Buck dengan dunia manusia terputus, dan ia menjawab panggilan alam liar sebagai pemimpin kawanan serigala.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "title": "Black Beauty",
+  "author": "Anna Sewell",
+  "category": "Kisah Satwa Klasik",
+  "summary": "Diceritakan langsung dari sudut pandang seekor kuda hitam gagah bernama Black Beauty, novel ini mengisahkan perjalanan hidupnya dari padang rumput hijau Inggris hingga jalanan berbatu London, mengajarkan empati dan kebaikan terhadap hewan.",
+  "chapters": [
+   {
+    "title": "Bab 1: Masa Kecil di Padang Rumput",
+    "summary": "Black Beauty lahir di peternakan tenang bersama ibunya, Duchess, yang selalu menasihatinya agar bersikap lembut dan tidak pernah menggigit atau menendang. Pemilik pertamanya melatihnya dengan sabar dan penuh kasih.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Sahabat di Birtwick Park",
+    "summary": "Beauty pindah ke Birtwick Park dan berteman dengan kuda poni ceria Merrylegs serta kuda betina Ginger yang pemarah akibat masa lalu penuh kekerasan. Bersama kusir John Manly, Beauty merasakan hari-hari paling bahagia.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Malam Badai dan Kebakaran",
+    "summary": "Kepekaan insting Beauty menyelamatkan tuannya saat ia menolak melintasi jembatan kayu yang ternyata patah diterjang banjir. Di kesempatan lain, ketenangan John membantu Beauty lolos dari kebakaran kandang.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Kekang Ketat di Earlshall",
+    "summary": "Karena kesehatan sang nyonya memburuk, Beauty dijual ke bangsawan Earlshall. Kewajiban memakai tali kekang ketat demi gaya membuat Beauty dan Ginger menderita hingga sebuah kecelakaan merusak lutut Beauty.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Kuda Kereta Sewa di London",
+    "summary": "Setelah berpindah ke beberapa pemilik kasar, Beauty beruntung dibeli Jerry Barker, kusir taksi London yang jujur dan menyayangi kudanya. Namun beban kerja berat di jalanan kota akhirnya melemahkan fisik Beauty.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Pulang ke Padang Hijau",
+    "summary": "Di pasar lelang kuda tua, seorang petani baik hati dan mantan perawat kudanya mengenali Beauty dari tanda bintang putih di dahinya. Black Beauty akhirnya pensiun dengan damai di padang rumput hijau selamanya.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "title": "White Fang",
+  "author": "Jack London",
+  "category": "Petualangan Satwa",
+  "summary": "Kebalikan dari The Call of the Wild, kisah ini mengikuti White Fang—seekor anak anjing-serigala yang lahir di belantara beku Yukon—dalam perjalanannya dari alam liar yang kejam menuju kehangatan kasih sayang manusia.",
+  "chapters": [
+   {
+    "title": "Bab 1: Kelahiran di Gua Belantara",
+    "summary": "Di tengah musim dingin Yukon yang sunyi, anak serigala abu-abu menjadi satu-satunya yang bertahan dari lima bersaudara. Ibunya, Kiche, mengajarinya menghadapi kelaparan dan predator hutan.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Perkemahan Suku Indian",
+    "summary": "Saat Kiche mengenali mantan pemiliknya, Gray Beaver, White Fang ikut tinggal di perkemahan manusia. Di sana ia mempelajari kekuatan api, disiplin kerja keras, serta kerasnya persaingan antar anjing kereta.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Kesendirian Si Petarung",
+    "summary": "Sering dirundung anjing-anjing lain pimpinan Lip-lip, White Fang tumbuh menjadi petarung cepat, waspada, dan penyendiri. Ia tidak mengenal kasih sayang, hanya rasa hormat pada hukum yang kuat.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Arena Kejam Beauty Smith",
+    "summary": "Gray Beaver menukar White Fang kepada pria licik bernama Beauty Smith yang memaksanya bertarung di arena. Kebencian White Fang pada dunia memuncak hingga ia hampir kalah melawan anjing bulldog ganas.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Tangan Lembut Weedon Scott",
+    "summary": "Insinyur tambang Weedon Scott menghentikan pertarungan itu dan membeli White Fang. Dengan kesabaran luar biasa, kata-kata lembut, dan sentuhan tanpa pukulan, Scott perlahan meruntuhkan dinding ketakutan White Fang.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Pelindung Keluarga di California",
+    "summary": "White Fang dibawa ke perkebunan keluarga Scott di California dan belajar hidup damai bersama hewan ternak. Ketika seorang narapidana menyusup ke rumah, White Fang mempertaruhkan nyawanya dan dijuluki 'Serigala Terberkati'.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "title": "The Wind in the Willows",
+  "author": "Kenneth Grahame",
+  "category": "Fabel & Petualangan",
+  "summary": "Di tepi sungai pedesaan Inggris yang damai, Tikus Tanah (Mole), Tikus Air (Ratty), Musang Bijak (Badger), dan Kodok eksentrik (Toad) menjalani petualangan penuh humor, persahabatan, dan keberanian merebut kembali Toad Hall.",
+  "chapters": [
+   {
+    "title": "Bab 1: Tepi Sungai di Musim Semi",
+    "summary": "Lelah membersihkan rumah bawah tanahnya, Mole keluar menghirup udara musim semi dan bertemu Ratty yang hobi mendayung perahu. Persahabatan hangat mereka dimulai dari piknik menyenangkan di tepi sungai.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Karavan Kuning Milik Toad",
+    "summary": "Mereka mengunjungi Toad yang kaya raya namun mudah terobsesi hobi baru. Perjalanan dengan karavan kuda berakhir kacau saat sebuah mobil melaju kencang melintas—membuat Toad langsung tergila-gila pada mobil.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Tersesat di Hutan Liar",
+    "summary": "Mole nekat berjalan sendiri ke Hutan Liar bersalju untuk menemui Badger. Ratty menyusul mencarinya, dan keduanya akhirnya menemukan pintu hangat rumah bawah tanah Badger yang nyaman.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Pelarian Toad dari Penjara",
+    "summary": "Karena mencuri mobil dan mengemudi ugal-ugalan, Toad dijebloskan ke penjara benteng. Berkat bantuan putri sipir, Toad menyamar sebagai tukang cuci, melompat ke kereta api, dan kabur melintasi pedesaan.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Pendudukan Toad Hall",
+    "summary": "Saat Toad akhirnya pulang dalam keadaan lusuh, Ratty mengabarkan bahwa kawanan cerpelai dan musang dari Hutan Liar telah menduduki Toad Hall dan mengadakan pesta pora di sana.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Serbuan Terowongan Rahasia",
+    "summary": "Badger memimpin Mole, Ratty, dan Toad menyusup lewat lorong rahasia langsung ke ruang perjamuan. Keempat sahabat berhasil mengusir para penyerbu, dan Toad berubah menjadi pribadi yang rendah hati.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "title": "Fantastic Mr. Fox",
+  "author": "Roald Dahl",
+  "category": "Fabel Humor",
+  "summary": "Tuan Rubah yang cerdik tinggal di bawah bukit bersama istri dan empat anaknya. Demi memberi makan keluarganya, ia mengelabui tiga petani kaya yang serakah dan pemarah—Boggis, Bunce, dan Bean—dalam adu strategi bawah tanah yang seru.",
+  "chapters": [
+   {
+    "title": "Bab 1: Tiga Petani Serakah",
+    "summary": "Boggis si peternak ayam, Bunce si peternak bebek, dan Bean si pemilik kalkun dan sari apel terkenal sangat pelit. Mereka geram karena Tuan Rubah selalu berhasil mengambil sedikit ternak tanpa pernah tertangkap.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Penyergapan di Bukit",
+    "summary": "Ketiga petani bersembunyi di dekat lubang pohon dengan senapan. Tuan Rubah berhasil lolos meski kehilangan ujung ekornya, membuat para petani semakin murka dan mulai menggali bukit dengan sekop.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Ekskavator Raksasa",
+    "summary": "Ketika sekop tak cukup cepat, mereka mendatangkan mesin penggali mekanis. Keluarga Rubah menggali semakin dalam dengan cakar mereka demi berlomba melawan waktu dan kelaparan.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Pengepungan Tanpa Ampun",
+    "summary": "Ketiga petani mendirikan tenda mengelilingi bukit untuk membuat keluarga Rubah kelaparan. Setelah tiga hari tanpa makanan, Tuan Rubah menyusun rencana brilian menggali terowongan langsung ke bawah gudang musuh.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Serbuan Tiga Gudang",
+    "summary": "Dengan bantuan sahabatnya Tuan Badger, keluarga Rubah menembus lantai kandang ayam Boggis, gudang daging Bunce, serta ruang bawah tanah sari apel milik Bean tanpa diketahui satu pun penjaga.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Pesta Besar Bawah Tanah",
+    "summary": "Tuan Rubah mengundang seluruh keluarga hewan bawah tanah—kelinci, musang, dan tikus tanah—ke perjamuan meriah. Sementara itu di atas bukit, Boggis, Bunce, dan Bean masih menunggu sia-sia di bawah hujan.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "title": "Alice's Adventures in Wonderland",
+  "author": "Lewis Carroll",
+  "category": "Fantasi Imajinatif",
+  "summary": "Karena penasaran mengikuti Kelinci Putih yang membawa jam saku, Alice jatuh ke lubang kelinci menuju Negeri Ajaib. Di dunia penuh logika terbalik itu, ia bertemu Kucing Cheshire, Mad Hatter, dan Ratu Hati yang pemarah.",
+  "chapters": [
+   {
+    "title": "Bab 1: Jatuh ke Lubang Kelinci",
+    "summary": "Alice meluncur perlahan ke ruang bawah tanah penuh pintu terkunci. Minuman berlabel 'Minum Aku' dan kue 'Makan Aku' membuat tubuhnya menyusut dan membesar berkali-kali secara ajaib.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Kolam Air Mata dan Lomba Kaukus",
+    "summary": "Air mata Alice saat bertubuh raksasa membentuk kolam tempat ia berenang bersama tikus dan burung Dodo. Mereka mengeringkan badan dengan Lomba Kaukus absurd di mana semua peserta dinyatakan menang.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Nasihat Ulat Biru",
+    "summary": "Di atas jamur besar, seekor ulat biru bertanya 'Siapa kamu?' dan memberi potongan jamur yang dapat mengatur tinggi badan Alice. Alice belajar mengendalikan ukurannya sambil melangkah masuk ke hutan.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Senyum Kucing Cheshire",
+    "summary": "Setelah meninggalkan rumah Duchess yang penuh lada, Alice bertemu Kucing Cheshire yang bisa menghilang menyisakan senyumannya saja. Kucing itu mengarahkan Alice menuju pesta teh yang tak pernah berakhir.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Pesta Teh Mad Hatter",
+    "summary": "Mad Hatter, March Hare, dan Dormouse terjebak di pukul enam sore selamanya. Percakapan teka-teki tanpa jawaban membuat Alice kesal lalu melanjutkan perjalanan menuju taman mawar milik Ratu Hati.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Kroket Flamingo dan Pengadilan Kartu",
+    "summary": "Di permainan kroket memakai flamingo dan landak, Ratu Hati terus berteriak marah. Saat pengadilan kue tart yang konyol berlangsung, Alice tumbuh kembali ke ukuran asli, menantang setumpuk kartu itu, lalu terbangun di pangkuan kakaknya.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "title": "The Wonderful Wizard of Oz",
+  "author": "L. Frank Baum",
+  "category": "Fantasi Petualangan",
+  "summary": "Angin topan menerbangkan rumah Dorothy dan anjingnya Toto dari Kansas ke negeri ajaib Oz. Untuk pulang ke rumah, Dorothy menyusuri Jalan Bata Kuning menuju Kota Zamrud bersama Orang-orangan Sawah, Manusia Kaleng, dan Singa Penakut.",
+  "chapters": [
+   {
+    "title": "Bab 1: Topan Menuju Negeri Munchkin",
+    "summary": "Rumah Dorothy mendarat di Negeri Oz yang penuh warna cerah. Penyihir Baik dari Utara memberinya Sepatu Perak ajaib dan menyarankan agar ia menemui Penyihir Oz di Kota Zamrud.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Tiga Sahabat di Jalan Bata Kuning",
+    "summary": "Di perjalanan, Dorothy menolong Orang-orangan Sawah yang mendambakan otak, Manusia Kaleng yang merindukan hati, serta Singa Penakut yang ingin memiliki keberanian. Keempatnya bersatu mengejar impian masing-masing.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Ladang Poppy dan Kota Zamrud",
+    "summary": "Setelah lolos dari harimau Kalidah dan ladang bunga poppy pembuat kantuk berkat kawanan tikus ladang, mereka tiba di Kota Zamrud yang berkilau. Penyihir Oz mau mengabulkan permintaan mereka dengan satu syarat.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Kastil Penyihir Jahat dari Barat",
+    "summary": "Mereka ditugaskan mengalahkan Penyihir Jahat dari Barat yang mengerahkan kawanan monyet bersayap. Saat tertawan, Dorothy tak sengaja menyiram penyihir itu dengan seember air hingga ia meleleh dan membebaskan seluruh negeri.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Rahasia di Balik Tirai",
+    "summary": "Kembali ke Kota Zamrud, Toto menarik tirai dan mengungkap bahwa Penyihir Oz sebenarnya hanyalah pria tua biasa dari Omaha. Meski bukan penyihir sungguhan, ia membantu ketiga sahabat sadar bahwa kecerdasan, hati, dan keberanian sudah ada dalam diri mereka.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Ketukan Sepatu Perak",
+    "summary": "Balon udara Oz terbang tanpa Dorothy, sehingga rombongan berjalan ke selatan menemui Glinda sang Penyihir Baik. Glinda mengungkap rahasia Sepatu Perak: cukup mengetukkan tumit tiga kali, Dorothy dan Toto pun pulang ke Kansas.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 51,
+  "title": "The Secret Garden",
+  "author": "Frances Hodgson Burnett",
+  "category": "Alam & Penyembuhan",
+  "summary": "Mary Lennox, gadis kecil pemarah yang yatim piatu, dikirim tinggal di rumah besar pamannya yang muram di Yorkshire. Penemuan sebuah taman rahasia yang terkunci selama sepuluh tahun perlahan menyembuhkan hatinya, sepupunya Colin, dan seluruh keluarga.",
+  "chapters": [
+   {
+    "title": "Bab 1: Rumah Besar Misselthwaite",
+    "summary": "Mary yang terbiasa dimanja merasa kesepian di rumah kuno beratus kamar di pinggir padang rumput Yorkshire. Pelayan ceria Martha bercerita tentang adiknya Dickon yang bisa berteman dengan hewan liar, serta taman yang dikunci.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Burung Robin dan Kunci Tua",
+    "summary": "Saat bermain di luar, seekor burung robin ramah memandu Mary menemukan kunci besi berkarat yang terkubur di tanah. Keesokan harinya, hembusan angin menyibak tanaman ivy dan memperlihatkan pintu rahasia.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Menghidupkan Taman Rahasia",
+    "summary": "Di balik tembok tinggi, Mary menemukan taman mawar yang tertidur di musim dingin namun masih menyimpan tunas hijau. Ia mengajak Dickon yang paham bahasa alam untuk diam-diam merawat dan menyiangi taman itu.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Tangisan di Lorong Malam",
+    "summary": "Mengikuti suara tangis misterius di dalam rumah, Mary menemukan sepupunya Colin Craven yang selalu terbaring di kamar karena yakin dirinya sakit parah dan akan segera meninggal.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Keajaiban Matahari Musim Semi",
+    "summary": "Mary dan Dickon membawa Colin keluar dengan kursi roda menuju Taman Rahasia yang kini bermekaran indah. Udara segar, tawa, dan keyakinan pada 'Sihir Alam' membuat Colin berani mencoba berdiri dan berjalan.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Kepulangan Sang Ayah",
+    "summary": "Tuan Archibald Craven yang bertahun-tahun berkelana dalam duka mendapat mimpi tentang taman istrinya lalu pulang ke Misselthwaite. Ia terpukau melihat Colin berlari sehat menyambutnya di depan pintu taman yang kini penuh kehidupan.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 52,
+  "title": "Where the Wild Things Are",
+  "author": "Maurice Sendak",
+  "category": "Fantasi Imajinasi",
+  "summary": "Max, bocah nakal berkostum serigala yang dikirim tidur tanpa makan malam, membiarkan imajinasinya mengubah kamar tidurnya menjadi hutan lebat dan lautan luas. Ia berlayar menuju pulau para monster raksasa dan dinobatkan sebagai raja mereka.",
+  "chapters": [
+   {
+    "title": "Bab 1: Kostum Serigala Max",
+    "summary": "Mengenakan baju serigala kesayangannya, Max membuat berbagai keonaran di rumah hingga ibunya memanggilnya 'Makhluk Liar!' dan menyuruhnya masuk kamar tanpa makan malam.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Hutan Tumbuh di Dalam Kamar",
+    "summary": "Malam itu juga, pepohonan dan sulur rambat mulai tumbuh memenuhi dinding kamar Max. Langit-langit berubah menjadi dedaunan rimbun dan dunia nyata berganti menjadi petualangan imajinasi tanpa batas.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Berlayar Melintasi Waktu",
+    "summary": "Sebuah samudra bergelombang muncul lengkap dengan perahu pribadi bertuliskan nama Max. Ia berlayar siang dan malam, melintasi berminggu-minggu bahkan nyaris setahun hingga tiba di pulau para Wild Things.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Raja Para Makhluk Liar",
+    "summary": "Monster-monster raksasa mengaum, mengertakkan gigi, dan memamerkan cakar tajam mereka. Namun Max tidak gentar—ia menatap mata kuning mereka tanpa berkedip dan menjinakkan mereka hingga diangkat menjadi raja.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Pesta Liar di Bawah Bulan",
+    "summary": "Max menyerukan 'Mulai pesta liar!' dan mereka melompat di bawah rembulan, bergelantungan di dahan pohon, serta berparade riang. Setelah puas bermain, Max menyuruh para monster tidur tanpa makan malam.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Aroma Hangat Rumah",
+    "summary": "Di puncak kekuasaannya, Max merasa kesepian dan merindukan tempat di mana seseorang paling menyayanginya. Ia berlayar pulang menembus waktu kembali ke kamarnya, di mana makan malam hangat sudah menantinya.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 53,
+  "title": "Eragon",
+  "author": "Christopher Paolini",
+  "category": "Fantasi Naga",
+  "summary": "Eragon, pemuda desa di pegunungan Alagaësia, menemukan batu biru mengilap saat berburu yang ternyata adalah telur naga langka. Ketika naga betina Saphira menetas dan terikat batin dengannya, Eragon terjun ke perang melawan raja tiran Galbatorix.",
+  "chapters": [
+   {
+    "title": "Bab 1: Batu Biru dari The Spine",
+    "summary": "Di pegunungan terlarang The Spine, Eragon menemukan batu safir misterius dan membawanya pulang. Suatu malam batu itu retak, melahirkan seekor naga biru yang menyentuh telapak tangan Eragon dan meninggalkan tanda perak Penunggang Naga.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Ikatan Batin dengan Saphira",
+    "summary": "Eragon merawat Saphira secara diam-diam di hutan hingga tumbuh besar dan dapat berkomunikasi lewat pikiran. Namun kedatangan makhluk buruan Ra'zac ke desa Carvahall memaksa Eragon melarikan diri demi membalas tragedi keluarganya.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Pelajaran Pedang dan Sihir dari Brom",
+    "summary": "Pendongeng desa tua bernama Brom ikut menemani Eragon dan mengungkap masa lalunya yang misterius. Di sepanjang perjalanan, Brom melatih Eragon menggunakan pedang Zar'roc serta bahasa kuno untuk mengendalikan energi sihir.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Pelarian Bersama Murtagh",
+    "summary": "Setelah penyergapan mematikan di Gil'ead, Brom gugur menyelamatkan Eragon. Pemuda tangguh bernama Murtagh datang menolong dan memandu Eragon serta Saphira melintasi gurun menuju markas pemberontak Varden.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Menyelamatkan Arya di Pegunungan Beor",
+    "summary": "Dalam mimpinya, Eragon melihat seorang peri wanita bernama Arya yang ditawan penyihir gelap Durza. Setelah menyelamatkannya, mereka berlomba dengan pasukan Urgal menuju benteng megah Farthen Dûr di dalam gunung.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Pertempuran Farthen Dûr",
+    "summary": "Pasukan gelap menyerbu markas Varden dan para kurcaci. Dengan keberanian bersama Saphira, Eragon mengalahkan Durza dalam duel sengit di bawah kubah safir, memulai jalannya sebagai harapan baru Alagaësia.",
+    "takeaway": ""
+   }
+  ]
+ },
+ {
+  "id": 54,
+  "title": "The Golden Compass",
+  "author": "Philip Pullman",
+  "category": "Fantasi & Sains",
+  "summary": "Di dunia paralel di mana jiwa setiap manusia berwujud hewan pendamping bernama dæmon, gadis pemberani Lyra Belacqua bersama dæmon-nya Pantalaimon berangkat ke Kutub Utara untuk menyelamatkan sahabatnya yang diculik menggunakan kompas penunjuk kebenaran.",
+  "chapters": [
+   {
+    "title": "Bab 1: Rahasia di Jordan College",
+    "summary": "Lyra tumbuh bebas di kampus tua Oxford bersama Pantalaimon. Saat bersembunyi di ruang rapat, ia menyelamatkan pamannya Lord Asriel dari racun dan mendengar tentang partikel misterius bernama Dust serta kota di balik Aurora.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 2: Alethiometer Kompas Kebenaran",
+    "summary": "Sebelum Lyra diajak pergi oleh Nyonya Coulter yang memesona namun mencurigakan, Kepala Kampus diam-diam menitipkan Alethiometer—kompas emas langka yang mampu menjawab setiap pertanyaan dengan kebenaran.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 3: Pelarian Bersama Kaum Gyptian",
+    "summary": "Lyra mengetahui Nyonya Coulter memimpin organisasi rahasia yang menculik anak-anak, termasuk sahabatnya Roger. Ia kabur dan bergabung dalam ekspedisi kaum Gyptian menuju Utara untuk membebaskan anak-anak tersebut.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 4: Iorek Byrnison sang Beruang Berbaju Zirah",
+    "summary": "Di pelabuhan bersalju Trollesund, Lyra menggunakan Alethiometer untuk membantu beruang lapis baja buangan Iorek Byrnison mendapatkan kembali zirah logamnya. Sebagai balasannya, Iorek dan penerbang balon Lee Scoresby melindungi Lyra.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 5: Stasiun Bolvangar",
+    "summary": "Setelah selamat dari penyergapan, Lyra menyusup ke laboratorium es Bolvangar dan menemukan rencana kejam memisahkan anak-anak dari dæmon mereka. Ia memicu kekacauan dan melarikan diri bersama Roger serta bantuan para penyihir langit.",
+    "takeaway": ""
+   },
+   {
+    "title": "Bab 6: Jembatan Menuju Dunia Baru",
+    "summary": "Di istana es Svalbard, kecerdikan Lyra membantu Iorek merebut kembali takhta raja beruang. Namun di puncak gletser, eksperimen Lord Asriel membuka jembatan cahaya di langit Aurora—dan Lyra melangkah masuk menuju dunia baru.",
+    "takeaway": ""
+   }
+  ]
  }
 ]

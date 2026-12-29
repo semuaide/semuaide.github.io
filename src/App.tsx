@@ -105,11 +105,11 @@ function Feature({ progress }: { progress: Progress }) {
           <div className="stage-art">
             <Banner game={KAZE} className="stage-img" />
             <span className="glass glass-a"><b className="mono">{progress.unique.length} / {total}</b> Buku Terbuka</span>
-            <span className="glass glass-b"><b className="mono">19</b> Game 3D</span>
+            <span className="glass glass-b"><b className="mono">{GAMES.length}</b> Game</span>
           </div>
 
           <div className="callout co-1"><span className="co-pill"><i />Skill otomatis</span><span className="co-line" /></div>
-          <div className="callout co-2"><span className="co-pill"><i />36 sampul asli</span><span className="co-line" /></div>
+          <div className="callout co-2"><span className="co-pill"><i />{BOOKS.length} sampul asli</span><span className="co-line" /></div>
           <div className="callout co-3"><span className="co-line" /><span className="co-pill"><i />Kalah tetap dapat buku</span></div>
         </div>
       </div>
@@ -234,7 +234,7 @@ function Shelf({ progress, onRead }: { progress: Progress; onRead: (b: Book) => 
         <div className="rak-intro">
           <span className="kicker mono light">04 — PUSTAKA</span>
           <h2 id="rak-title" className="display">Rak Buku Gabungan.</h2>
-          <p className="sub">Semua buku yang kamu buka dari seluruh 19 game terkumpul di satu rak.</p>
+          <p className="sub">Semua buku yang kamu buka dari seluruh {GAMES.length} game terkumpul di satu rak.</p>
         </div>
 
         <div className="window">
@@ -364,7 +364,7 @@ function Reader({ book, sources, onClose }: { book: Book; sources: string[]; onC
                 <div>
                   <h4>{c.title}</h4>
                   <p>{c.summary}</p>
-                  <p className="take"><b>Inti:</b> {c.takeaway}</p>
+                  {c.takeaway && <p className="take"><b>Inti:</b> {c.takeaway}</p>}
                 </div>
               </li>
             ))}
@@ -389,7 +389,7 @@ function FinalCta() {
       </div>
       <footer className="footer">
         <div className="wrap footer-inner">
-          <span>Semuaide GitHub · 19 Game · 9 Horor Adaptif · Rak Buku Best-Seller</span>
+          <span>Semuaide GitHub · {GAMES.length} Game · 9 Horor Adaptif · Rak Buku Best-Seller</span>
         </div>
       </footer>
     </section>

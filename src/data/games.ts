@@ -1,5 +1,5 @@
 /**
- * Katalog game portal Semuaide GitHub (19 Game).
+ * Katalog game portal Semuaide GitHub (20 Game).
  * Untuk menambah game baru: cukup tambahkan satu entri di GAMES.
  * Urutan entri = urutan kartu di beranda dan urutan pill progres gabungan.
  * storageKey harus sama dengan kunci localStorage yang dipakai game itu
@@ -67,6 +67,23 @@ export const GAMES: GameInfo[] = [
     accent: "#d4654a",
     accentDeep: "#a8432f",
     tint: "#fff1e6",
+  },
+  {
+    id: "elemora",
+    name: "ELEMORA",
+    shortName: "ELEMORA",
+    category: "Aksi & Arkade",
+    bookTotal: 20,
+    url: "https://semuaide.github.io/elemora/",
+    storageKey: "elemora_save_v1",
+    image: "./games/elemora.jpg",
+    imageWebp: "./games/elemora.webp",
+    imageAlt: "Makhluk bulat berwarna-warni saling berhadapan dalam pertarungan kartu ELEMORA",
+    hook: "Kumpulkan makhluk elemen lucu, susun tim 3 lawan 3, dan mainkan kartu jurus di 36 stage untuk membuka 20 buku.",
+    pills: ["Kartu 2D", "3 lawan 3", "36 Stage"],
+    accent: "#ff9f43",
+    accentDeep: "#7b4bd6",
+    tint: "#fff4e8",
   },
   {
     id: "ksatria-bara",

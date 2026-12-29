@@ -20,6 +20,24 @@ export function readIds(key: string): number[] {
   }
 }
 
+/** ELEMORA keeps unlocked books inside its own save object, with its own book ids. */
+const ELEMORA_BOOK_MAP: Record<number, number> = {"1": 37, "2": 38, "3": 39, "4": 40, "5": 41, "6": 18, "7": 42, "8": 43, "9": 44, "10": 45, "11": 46, "12": 47, "13": 48, "14": 17, "15": 49, "16": 50, "17": 51, "18": 52, "19": 53, "20": 54};
+
+function readElemoraIds(): number[] {
+  try {
+    const raw = localStorage.getItem("elemora_save_v1");
+    if (!raw) return [];
+    const save = JSON.parse(raw) as { unlockedBookIds?: unknown; consolationBookIds?: unknown };
+    const all = [
+      ...(Array.isArray(save?.unlockedBookIds) ? save.unlockedBookIds : []),
+      ...(Array.isArray(save?.consolationBookIds) ? save.consolationBookIds : []),
+    ];
+    return [...new Set(all.map((x) => ELEMORA_BOOK_MAP[Number(x)]).filter((x): x is number => VALID_IDS.has(x)))];
+  } catch {
+    return [];
+  }
+}
+
 export interface Progress {
   /** game id -> unlocked book ids */
   byGame: Record<string, number[]>;
@@ -32,7 +50,7 @@ export function readProgress(): Progress {
   const byGame: Record<string, number[]> = {};
   const sources: Record<number, string[]> = {};
   for (const g of GAMES) {
-    const ids = readIds(g.storageKey);
+    const ids = g.id === "elemora" ? readElemoraIds() : readIds(g.storageKey);
     byGame[g.id] = ids;
     for (const id of ids) {
       (sources[id] ||= []).push(g.id);
