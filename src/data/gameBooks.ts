@@ -22,6 +22,7 @@ export const GAME_BOOK_MAP: Record<string, Record<string, number>> = {
   "duel": {"art-of-war": 55, "book-of-five-rings": 214, "48-laws-of-power": 24, "meditations": 23, "mans-search-for-meaning": 15, "sapiens": 2, "extreme-ownership": 215, "cant-hurt-me": 13, "bumi-manusia": 216, "laskar-pelangi": 217, "tao-of-jeet-kune-do": 218, "bushido": 219, "hagakure": 220, "the-prince": 79, "on-war": 221, "33-strategies-of-war": 222, "guns-germs-and-steel": 87, "sejarah-nusantara": 223, "leaders-eat-last": 224, "atomic-habits": 1},
   "kaset-99": {"1": 204, "2": 16, "3": 60, "4": 61, "5": 225, "6": 211, "7": 226, "8": 227, "9": 228, "10": 229, "11": 230, "12": 231, "13": 232, "14": 233, "15": 234, "16": 235, "17": 236, "18": 237},
   "lantai-b3": {"01": 273, "02": 72, "03": 274, "04": 142, "05": 139, "06": 202, "07": 141, "08": 201, "09": 275, "10": 276, "11": 277, "12": 278, "13": 279, "14": 280, "15": 213, "16": 281, "17": 282, "18": 283},
+  "loper-koran": {"wonder": 284, "matilda": 124, "laskar-pelangi": 217, "the-kite-runner": 285, "the-boy-who-harnessed-the-wind": 286, "atomic-habits": 1, "rich-dad-poor-dad": 5, "i-am-malala": 287, "bumi-manusia": 216, "ready-player-one": 288, "charlottes-web": 39, "the-hunger-games": 289},
 };
 
 /** Jumlah buku di daftar masing-masing game. */
@@ -43,4 +44,5 @@ export const GAME_BOOK_TOTALS: Record<string, number> = {
   "duel": 20,
   "kaset-99": 18,
   "lantai-b3": 18,
+  "loper-koran": 12,
 };
