@@ -1,5 +1,5 @@
 /**
- * Katalog game portal Semuaide GitHub (17 Game).
+ * Katalog game portal Semuaide GitHub (18 Game).
  * Untuk menambah game baru: cukup tambahkan satu entri di GAMES.
  * Urutan entri = urutan kartu di beranda dan urutan pill progres gabungan.
  * storageKey adalah kunci localStorage yang dipakai game itu untuk menyimpan bukunya.
@@ -330,5 +330,22 @@ export const GAMES: GameInfo[] = [
     accent: "#b58b38",
     accentDeep: "#856320",
     tint: "#fbf5e8",
+  },
+  {
+    id: "loper-koran",
+    name: "Loper Kampung: BMX Koran Pagi",
+    shortName: "Loper Kampung",
+    category: "Aksi & Arkade",
+    bookTotal: 12,
+    url: "https://semuaide.github.io/loper-koran/",
+    storageKey: "semuaide_loper_koran_v1",
+    image: "./games/loper-koran.jpg",
+    imageWebp: "./games/loper-koran.webp",
+    imageAlt: "Cuplikan Raka mengendarai BMX dan melempar koran di jalan kampung Loper Kampung",
+    hook: "Kayuh BMX di kampung pagi, lempar koran ke kotak pos pelanggan, dan kalahkan 4 bos di 20 rute untuk membuka 12 buku.",
+    pills: ["BMX 3D", "Kampung", "20 Level"],
+    accent: "#e0a325",
+    accentDeep: "#b06d12",
+    tint: "#fff6df",
   },
 ];

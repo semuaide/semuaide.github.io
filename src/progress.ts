@@ -94,6 +94,7 @@ const ADAPTERS: Record<string, Adapter> = {
   duel: objectAdapter("jagoan-nusantara-save-v1", "unlockedBooks"),
   "kaset-99": arrayAdapter("kaset99-pustaka-v1"),
   "lantai-b3": arrayAdapter("lantaib3-pustaka-v1"),
+  "loper-koran": objectAdapter("semuaide_loper_koran_v1", "portalBookIds"),
 };
 
 /** Id buku game -> id rak portal. Id teks angka seperti "01" juga dicoba sebagai "1". */
