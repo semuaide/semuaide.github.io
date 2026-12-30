@@ -1,5 +1,5 @@
 /**
- * Katalog game portal Semuaide GitHub (18 Game).
+ * Katalog game portal Semuaide GitHub (19 Game).
  * Untuk menambah game baru: cukup tambahkan satu entri di GAMES.
  * Urutan entri = urutan kartu di beranda dan urutan pill progres gabungan.
  * storageKey adalah kunci localStorage yang dipakai game itu untuk menyimpan bukunya.
@@ -347,5 +347,22 @@ export const GAMES: GameInfo[] = [
     accent: "#e0a325",
     accentDeep: "#b06d12",
     tint: "#fff6df",
+  },
+  {
+    id: "pasukan-mini",
+    name: "Pasukan Mini",
+    shortName: "Pasukan Mini",
+    category: "Aksi & Arkade",
+    bookTotal: 25,
+    url: "https://semuaide.github.io/pasukan-mini/",
+    storageKey: "semuaide_pasukan_mini_v1",
+    image: "./games/pasukan-mini.jpg",
+    imageWebp: "./games/pasukan-mini.webp",
+    imageAlt: "Cuplikan tentara mainan Pasukan Mini berkumpul di ruang tamu rumah 3D",
+    hook: "Rekrut tentara mainan, rebut empat wilayah di tiap ruangan rumah, gabungkan tiga prajurit, lalu kalahkan bos untuk membuka 25 buku.",
+    pills: ["Tentara Mainan", "Rumah 3D", "5 Level"],
+    accent: "#3f9a4c",
+    accentDeep: "#2b7036",
+    tint: "#eef8ef",
   },
 ];
