@@ -702,84 +702,6 @@
   ]
  },
  {
-  "id": 19,
-  "title": "Mindset",
-  "author": "Carol Dweck",
-  "category": "Pengembangan Diri",
-  "summary": "Cara kita memandang kemampuan memengaruhi cara kita belajar, bekerja, dan berhubungan. Pola pikir bertumbuh percaya bahwa kemampuan dapat dikembangkan.",
-  "chapters": [
-   {
-    "title": "Dua pola pikir",
-    "summary": "Pola pikir tetap melihat bakat sebagai sesuatu yang sudah jadi. Pola pikir bertumbuh melihatnya sebagai hasil usaha dan belajar.",
-    "takeaway": "Anggap kemampuan sebagai sesuatu yang bisa dilatih."
-   },
-   {
-    "title": "Menghadapi kegagalan",
-    "summary": "Dengan pola pikir bertumbuh, kegagalan menjadi informasi untuk memperbaiki diri, bukan vonis atas diri.",
-    "takeaway": "Tanyakan apa yang bisa dipelajari dari kegagalan."
-   },
-   {
-    "title": "Pujian yang tepat",
-    "summary": "Memuji usaha dan strategi lebih membantu daripada memuji kecerdasan semata.",
-    "takeaway": "Hargai proses, bukan hanya hasil."
-   },
-   {
-    "title": "Dalam olahraga dan bisnis",
-    "summary": "Atlet dan pemimpin yang terus belajar cenderung bertahan lebih lama daripada mereka yang hanya mengandalkan bakat.",
-    "takeaway": "Bangun budaya yang mendorong pembelajaran."
-   },
-   {
-    "title": "Dalam hubungan",
-    "summary": "Hubungan yang sehat membutuhkan usaha dan komunikasi, bukan anggapan bahwa semuanya harus berjalan otomatis.",
-    "takeaway": "Rawat hubungan dengan kemauan untuk berkembang."
-   },
-   {
-    "title": "Mengubah pola pikir",
-    "summary": "Perubahan dimulai dengan menyadari suara pola pikir tetap dan memilih respons yang lebih terbuka.",
-    "takeaway": "Kenali saat kamu mulai menghakimi kemampuanmu."
-   }
-  ]
- },
- {
-  "id": 20,
-  "title": "Essentialism",
-  "author": "Greg McKeown",
-  "category": "Performa Tinggi",
-  "summary": "Seni melakukan lebih sedikit hal, tetapi lebih baik. Buku ini mengajak memilih dengan sengaja apa yang benar-benar penting dan melepaskan sisanya.",
-  "chapters": [
-   {
-    "title": "Lebih sedikit, lebih baik",
-    "summary": "Mencoba melakukan semuanya membuat hasil menjadi biasa-biasa saja. Fokus pada yang esensial memberi dampak lebih besar.",
-    "takeaway": "Pilih sedikit prioritas yang paling berarti."
-   },
-   {
-    "title": "Pilihan dan kompromi",
-    "summary": "Setiap pilihan berarti melepaskan pilihan lain. Menyadari kompromi ini membuat keputusan lebih jernih.",
-    "takeaway": "Akui bahwa kamu selalu sedang memilih."
-   },
-   {
-    "title": "Menjelajah",
-    "summary": "Luangkan waktu untuk berpikir, mengamati, dan tidur cukup agar bisa membedakan yang penting dari yang ramai.",
-    "takeaway": "Beri ruang untuk merenung sebelum memutuskan."
-   },
-   {
-    "title": "Menyingkirkan",
-    "summary": "Mengatakan tidak dengan sopan dan menetapkan kriteria yang ketat melindungi waktu dari hal yang tidak esensial.",
-    "takeaway": "Jika bukan ya yang jelas, anggap tidak."
-   },
-   {
-    "title": "Menjalankan",
-    "summary": "Rutinitas, penyangga waktu, dan menghapus hambatan membuat pelaksanaan prioritas terasa ringan.",
-    "takeaway": "Buat hal penting menjadi kebiasaan otomatis."
-   },
-   {
-    "title": "Menjadi esensialis",
-    "summary": "Esensialisme adalah cara hidup, bukan sekadar teknik manajemen waktu.",
-    "takeaway": "Tinjau ulang komitmenmu secara berkala."
-   }
-  ]
- },
- {
   "id": 21,
   "title": "The Body Keeps the Score",
   "author": "Bessel van der Kolk",
@@ -1014,45 +936,6 @@
   ]
  },
  {
-  "id": 27,
-  "title": "Principles",
-  "author": "Ray Dalio",
-  "category": "Bisnis & Kepemimpinan",
-  "summary": "Kumpulan prinsip hidup dan kerja dari pendiri sebuah perusahaan investasi, yang lahir dari kegagalan dan kebiasaan merefleksikan kesalahan.",
-  "chapters": [
-   {
-    "title": "Belajar dari kegagalan",
-    "summary": "Kesalahan besar di awal karier mendorong Dalio menyusun prinsip agar tidak mengulanginya.",
-    "takeaway": "Ubah kegagalan menjadi pelajaran tertulis."
-   },
-   {
-    "title": "Apa itu prinsip",
-    "summary": "Prinsip adalah pegangan untuk menghadapi situasi yang berulang secara konsisten.",
-    "takeaway": "Tuliskan prinsip yang memandu keputusanmu."
-   },
-   {
-    "title": "Proses lima langkah",
-    "summary": "Tetapkan tujuan, kenali masalah, diagnosis akarnya, rancang rencana, lalu jalankan.",
-    "takeaway": "Jangan melompati tahap diagnosis masalah."
-   },
-   {
-    "title": "Kebenaran radikal",
-    "summary": "Keterbukaan terhadap kenyataan dan masukan orang lain membantu melihat kelemahan sendiri.",
-    "takeaway": "Sambut kritik yang jujur."
-   },
-   {
-    "title": "Meritokrasi gagasan",
-    "summary": "Keputusan terbaik lahir ketika gagasan dinilai berdasarkan kualitas dan rekam jejak, bukan jabatan.",
-    "takeaway": "Biarkan argumen terbaik menang."
-   },
-   {
-    "title": "Sakit ditambah refleksi",
-    "summary": "Rasa sakit yang direnungkan menjadi kemajuan. Kerendahan hati dan keberanian perlu berjalan bersama.",
-    "takeaway": "Renungkan kesalahan sebelum melangkah lagi."
-   }
-  ]
- },
- {
   "id": 28,
   "title": "Never Split the Difference",
   "author": "Chris Voss",
@@ -1244,45 +1127,6 @@
     "title": "Bertahan hingga berhasil",
     "summary": "Setelah berbagai krisis hukum dan keuangan, perusahaan akhirnya go public.",
     "takeaway": "Ketekunan melewati masa sulit adalah bagian dari perjalanan."
-   }
-  ]
- },
- {
-  "id": 33,
-  "title": "Start with Why",
-  "author": "Simon Sinek",
-  "category": "Bisnis & Kepemimpinan",
-  "summary": "Pemimpin dan organisasi yang menginspirasi memulai dari alasan mengapa mereka ada, bukan dari apa yang mereka jual.",
-  "chapters": [
-   {
-    "title": "Manipulasi atau inspirasi",
-    "summary": "Perilaku bisa didorong lewat iming-iming atau lewat keyakinan yang tulus. Inspirasi menghasilkan kesetiaan yang lebih awet.",
-    "takeaway": "Bangun alasan yang membuat orang ingin ikut."
-   },
-   {
-    "title": "Lingkaran emas",
-    "summary": "Komunikasi yang menginspirasi bergerak dari mengapa, ke bagaimana, lalu ke apa.",
-    "takeaway": "Mulai penjelasanmu dari alasan di baliknya."
-   },
-   {
-    "title": "Dasar biologis",
-    "summary": "Keputusan sering diambil oleh bagian otak yang terkait perasaan, lalu dijelaskan dengan logika.",
-    "takeaway": "Sentuh keyakinan, bukan hanya data."
-   },
-   {
-    "title": "Kepercayaan dan loyalitas",
-    "summary": "Orang setia pada mereka yang berbagi nilai yang sama.",
-    "takeaway": "Rekrut dan layani orang yang percaya pada tujuanmu."
-   },
-   {
-    "title": "Penyebaran inovasi",
-    "summary": "Gagasan baru menyebar lewat para pengadopsi awal yang percaya pada visinya.",
-    "takeaway": "Rangkul mereka yang paling dulu percaya."
-   },
-   {
-    "title": "Jelas, disiplin, konsisten",
-    "summary": "Alasan harus jelas, cara menjalankannya disiplin, dan hasilnya konsisten dengan alasan itu.",
-    "takeaway": "Selaraskan tindakan dengan tujuan yang kamu nyatakan."
    }
   ]
  },
