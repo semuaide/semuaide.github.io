@@ -313,6 +313,102 @@ function beep() {
   } catch {}
 }
 
+const PLAYER_R = 0.28;
+const FORCED_FLOORS = new Set([2, 3, 5, 7]);
+
+function box(x, z, hx, hz) {
+  return { minX: x - hx, maxX: x + hx, minZ: z - hz, maxZ: z + hz };
+}
+
+function hitsBox(x, z, b) {
+  const cx = Math.max(b.minX, Math.min(x, b.maxX));
+  const cz = Math.max(b.minZ, Math.min(z, b.maxZ));
+  const dx = x - cx;
+  const dz = z - cz;
+  return dx * dx + dz * dz < PLAYER_R * PLAYER_R;
+}
+
+function collidersFor(game, extras) {
+  const boxes = [];
+  const corridor = game.corridor;
+  if (corridor.plant?.visible) boxes.push(box(-1.12, -19.6, 0.34, 0.34));
+  if (corridor.mannequin?.visible) boxes.push(box(-1.12, -19.6, 0.32, 0.3));
+  if (corridor.chairs?.visible) boxes.push(box(0, -9.6, 0.42, 0.58));
+  boxes.push(box(1.33, -8.6, 0.12, 0.2));
+  if (extras.items.extinguisher?.visible) boxes.push(box(1.27, -5.4, 0.15, 0.15));
+  if (extras.items.tray?.visible) boxes.push(box(-0.85, -6.8, 0.28, 0.2));
+  if (extras.items.trayMoved?.visible) boxes.push(box(0.9, -16.4, 0.28, 0.2));
+  if (extras.items.extraDoor?.visible) boxes.push(box(-1.36, -16.8, 0.14, 0.56));
+  if (extras.items.slowDoor?.visible) boxes.push(box(-1.36, -11, 0.14, 0.56));
+  if (extras.items.figure?.visible) {
+    boxes.push(box(extras.items.figure.position.x, extras.items.figure.position.z, 0.26, 0.22));
+  }
+  if (corridor.d405pivot?.visible) boxes.push(box(-1.39, -17.92, 0.14, 0.56));
+  return boxes;
+}
+
+function blockedAt(x, z, boxes) {
+  return boxes.some((b) => hitsBox(x, z, b));
+}
+
+function resolveMove(game, extras, nx, nz, dx, dz) {
+  const boxes = collidersFor(game, extras);
+  const limit = 1.45 - 0.34;
+  const clamp = (x, z) => [
+    Math.max(-limit, Math.min(limit, x)),
+    Math.max(-21.38, Math.min(-0.55, z)),
+  ];
+  [nx, nz] = clamp(nx, nz);
+  if (!blockedAt(nx, nz, boxes)) return { x: nx, z: nz, hit: false };
+  const tryX = clamp(game.x + dx, game.z);
+  if (!blockedAt(tryX[0], tryX[1], boxes)) return { x: tryX[0], z: tryX[1], hit: true };
+  const tryZ = clamp(game.x, game.z + dz);
+  if (!blockedAt(tryZ[0], tryZ[1], boxes)) return { x: tryZ[0], z: tryZ[1], hit: true };
+  return { x: game.x, z: game.z, hit: true };
+}
+
+const STOP_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>`;
+
+function setupWalkToggle(game) {
+  const old = document.getElementById("walk");
+  if (!old) return;
+  const btn = old.cloneNode(true);
+  old.replaceWith(btn);
+  const goHtml = btn.innerHTML;
+  const setWalking = (on) => {
+    const walking = !!on && game.state === "play";
+    game.holdWalk = walking;
+    game.toggleWalk = walking;
+    btn.classList.toggle("on", walking);
+    btn.classList.toggle("stop", walking);
+    btn.innerHTML = walking ? `${STOP_ICON}<span>BERHENTI</span>` : goHtml;
+    btn.setAttribute("aria-label", walking ? "Berhenti" : "Jalan");
+  };
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (game.state !== "play") return;
+    setWalking(!game.holdWalk);
+  });
+  window.addEventListener("keydown", (e) => {
+    if (game.state !== "play") return;
+    if (e.key === "w" || e.key === "W") {
+      e.preventDefault();
+      setWalking(!game.toggleWalk);
+    }
+  });
+  window.addEventListener("keyup", (e) => {
+    if ((e.key === "w" || e.key === "W") && game.toggleWalk && game.state === "play") {
+      game.holdWalk = true;
+    }
+  });
+  window.__k404.setWalking = setWalking;
+  window.__k404.stopWalking = () => setWalking(false);
+  game._syncWalkButton = () => {
+    if (game.state !== "play" && game.holdWalk) setWalking(false);
+    else if (!game.holdWalk && btn.classList.contains("stop")) setWalking(false);
+  };
+}
+
 function patchGame(game) {
   const extras = makeExtras(game);
   const origApply = game.corridor.apply.bind(game.corridor);
@@ -328,8 +424,11 @@ function patchGame(game) {
   game.pickAnomaly = function pickAnomaly() {
     this.loops += 1;
     if (this.loops === 1) return null;
-    const chance = this.mode === "pengamat" ? 0.55 : 0.5;
-    if (Math.random() > chance) return null;
+    const forced = this.floor === 2 || this.floor === 3 || this.floor === 5 || this.floor === 7;
+    if (!forced) {
+      const chance = this.mode === "pengamat" ? 0.55 : 0.5;
+      if (Math.random() > chance) return null;
+    }
     const pool = idsFor(this.mode).filter((id) => id !== this._lastAnomaly);
     const id = pool[Math.floor(Math.random() * pool.length)];
     this._lastAnomaly = id;
@@ -353,6 +452,48 @@ function patchGame(game) {
     game.anomaly = id;
     game.corridor.apply(id, game.floor, game.mode === "malam");
   };
+  window.__k404.forcedFloors = [...FORCED_FLOORS];
+  window.__k404.colliders = () => collidersFor(game, extras);
+
+  const origMove = game.move.bind(game);
+  game.move = function move(dt) {
+    if (!this.walking || this.state !== "play") {
+      this._syncWalkButton?.();
+      return;
+    }
+    const speed = 1.35;
+    const dx = -Math.sin(this.yaw) * speed * dt;
+    const dz = -Math.cos(this.yaw) * speed * dt;
+    const next = resolveMove(this, extras, this.x + dx, this.z + dz, dx, dz);
+    const moved = Math.hypot(next.x - this.x, next.z - this.z);
+    this.x = next.x;
+    this.z = next.z;
+    if (moved > 0.0004) {
+      this.bob += dt * speed * 3.4;
+      this.stepPhase += dt * speed * 3.4;
+      if (this.stepPhase >= Math.PI) this.stepPhase -= Math.PI;
+    }
+    if (this.z < -5) this.ventured = true;
+    const limit = 1.45 - 0.34;
+    const hitBound = Math.abs(this.x) >= limit - 0.002 || this.z <= -21.37 || this.z >= -0.56;
+    const reachedEnd = this.z <= -20.85 || (this.ventured && this.z >= -0.72);
+    if (next.hit || hitBound || reachedEnd || moved < 0.0002) {
+      window.__k404.stopWalking?.();
+    }
+  };
+  const origDecide2 = game.decide.bind(game);
+  game.decide = function decide(go) {
+    window.__k404.stopWalking?.();
+    origDecide2(go);
+  };
+  const origQuit = game.quit?.bind(game);
+  if (origQuit) {
+    game.quit = function quit() {
+      window.__k404.stopWalking?.();
+      origQuit();
+    };
+  }
+  setupWalkToggle(game);
 }
 
 function introSeen() {
@@ -379,7 +520,7 @@ const INTRO_STEPS = [
   { kicker: "Hotel Koridor", title: "Lobi tengah malam", body: "Resepsionis menyerahkan kunci. Lantai ini sunyi, terlalu sunyi.", extra: "" },
   { kicker: "Kunci kamar", title: "Kartu 404", body: "Ambil kartu kamar 404. Jangan tertukar dengan kamar lain.", extra: `<div class="k404-keycard"><small>KORIDOR HOTEL</small><b>404</b><span>Tamu malam</span></div>` },
   { kicker: "Lift", title: "Naik ke lantai", body: "Pintu lift menutup. Denting pelan, lalu sunyi lagi.", extra: `<div class="k404-elev"><i></i><em></em><span>4</span></div>` },
-  { kicker: "Aturan", title: "Periksa lorong", body: "Kalau semuanya normal, LANJUT. Kalau ada yang janggal, BALIK BADAN. Geser layar untuk melihat sekeliling. Tahan JALAN untuk berjalan.", extra: "" },
+  { kicker: "Aturan", title: "Periksa lorong", body: "Kalau semuanya normal, LANJUT. Kalau ada yang janggal, BALIK BADAN. Geser layar untuk melihat sekeliling. Ketuk JALAN untuk berjalan, lalu ketuk BERHENTI untuk berhenti.", extra: "" },
 ];
 
 function playIntro(onDone) {
@@ -432,6 +573,8 @@ function hookStart() {
 waitGame().then((game) => {
   patchGame(game);
   hookStart();
+  const hint = document.getElementById("hint");
+  if (hint) hint.textContent = "Geser layar untuk melihat sekeliling · Ketuk JALAN untuk berjalan, BERHENTI untuk berhenti";
   window.__k404.playIntro = playIntro;
 }).catch((err) => {
   console.error("koridor extras", err);
