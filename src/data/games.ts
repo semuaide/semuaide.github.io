@@ -1,5 +1,5 @@
 /**
- * Katalog game portal Semuaide GitHub (19 Game).
+ * Katalog game portal Semuaide GitHub (21 Game).
  * Untuk menambah game baru: cukup tambahkan satu entri di GAMES.
  * Urutan entri = urutan kartu di beranda dan urutan pill progres gabungan.
  * storageKey adalah kunci localStorage yang dipakai game itu untuk menyimpan bukunya.
@@ -364,5 +364,39 @@ export const GAMES: GameInfo[] = [
     accent: "#3f9a4c",
     accentDeep: "#2b7036",
     tint: "#eef8ef",
+  },
+  {
+    id: "tim-evakuasi",
+    name: "Tim Evakuasi",
+    shortName: "Tim Evakuasi",
+    category: "Aksi & Arkade",
+    bookTotal: 12,
+    url: "https://semuaide.github.io/tim-evakuasi/",
+    storageKey: "semuaide_tim_evakuasi_v1",
+    image: "./games/tim-evakuasi.jpg",
+    imageWebp: "./games/tim-evakuasi.webp",
+    imageAlt: "Cuplikan bunker Tim Evakuasi dengan meriam, alien, dan warga di pasar senja",
+    hook: "Jaga pintu bunker, pindai penyamaran, tahan alien, dan kirim warga pergi dengan helikopter di lima level untuk membuka 12 buku.",
+    pills: ["Bunker 3D", "Pindai", "5 Level"],
+    accent: "#d4892a",
+    accentDeep: "#9a5a12",
+    tint: "#fff4e4",
+  },
+  {
+    id: "bor-inti-bumi",
+    name: "Bor Inti Bumi",
+    shortName: "Bor Inti Bumi",
+    category: "Aksi & Arkade",
+    bookTotal: 12,
+    url: "https://semuaide.github.io/bor-inti-bumi/",
+    storageKey: "semuaide_bor_inti_bumi_v1",
+    image: "./games/bor-inti-bumi.jpg",
+    imageWebp: "./games/bor-inti-bumi.webp",
+    imageAlt: "Cuplikan bor Bor Inti Bumi menembus lapisan tanah menuju inti yang menyala",
+    hook: "Bor lima lapisan bumi, kumpulkan kristal, dan kalahkan penjaga gua untuk membuka 12 buku petualangan dan sains.",
+    pills: ["Bor 3D", "Kristal", "5 Lapisan"],
+    accent: "#1aa7b8",
+    accentDeep: "#0e7380",
+    tint: "#eef9fb",
   },
 ];

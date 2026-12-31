@@ -24,6 +24,8 @@ export const GAME_BOOK_MAP: Record<string, Record<string, number>> = {
   "lantai-b3": {"01": 273, "02": 72, "03": 274, "04": 142, "05": 139, "06": 202, "07": 141, "08": 201, "09": 275, "10": 276, "11": 277, "12": 278, "13": 279, "14": 280, "15": 213, "16": 281, "17": 282, "18": 283},
   "loper-koran": {"wonder": 284, "matilda": 124, "laskar-pelangi": 217, "the-kite-runner": 285, "the-boy-who-harnessed-the-wind": 286, "atomic-habits": 1, "rich-dad-poor-dad": 5, "i-am-malala": 287, "bumi-manusia": 216, "ready-player-one": 288, "charlottes-web": 39, "the-hunger-games": 289},
   "pasukan-mini": {"57": 57, "40": 40, "41": 41, "43": 43, "50": 50, "52": 52, "48": 48, "44": 44, "46": 46, "53": 53, "54": 54, "58": 58, "229": 229, "230": 230, "286": 286, "18": 18, "42": 42, "49": 49, "47": 47, "45": 45, "124": 124, "125": 125, "38": 38, "37": 37, "17": 17},
+  "tim-evakuasi": {"70": 70, "69": 69, "228": 228, "229": 229, "230": 230, "175": 175, "203": 203, "120": 120, "233": 233, "215": 215, "15": 15, "37": 37, "world-war-z": 70, "i-am-legend": 69, "three-body": 228, "hail-mary": 229, "martian": 230, "endurance": 175, "the-road": 203, "bird-box": 120, "andromeda": 233, "extreme-ownership": 215, "meaning": 15, "life-of-pi": 37},
+  "bor-inti-bumi": {"18": 18, "182": 182, "230": 230, "231": 231, "110": 110, "175": 175, "57": 57, "44": 44, "229": 229, "87": 87, "111": 111, "180": 180, "the-hobbit": 18, "twenty-thousand-leagues": 182, "the-martian": 230, "jurassic-park": 231, "cosmos": 110, "endurance": 175, "treasure-island": 57, "the-call-of-the-wild": 44, "project-hail-mary": 229, "guns-germs-and-steel": 87, "a-brief-history-of-time": 111, "kon-tiki": 180},
 };
 
 /** Jumlah buku di daftar masing-masing game. */
@@ -47,4 +49,6 @@ export const GAME_BOOK_TOTALS: Record<string, number> = {
   "lantai-b3": 18,
   "loper-koran": 12,
   "pasukan-mini": 25,
+  "tim-evakuasi": 12,
+  "bor-inti-bumi": 12,
 };
