@@ -9,7 +9,7 @@ const CLASSIC_ANOMALIES = [
   { id: "all404", name: "Semua Nomor 404", hint: "Semua nomor kamar menjadi 404." },
   { id: "sign", name: "Papan JANGAN MAJU", hint: "Papan gantung bertuliskan JANGAN MAJU." },
   { id: "door405", name: "Pintu 405", hint: "Muncul pintu bernomor 405." },
-  { id: "chairs", name: "Kursi Melayang", hint: "Kursi melayang di tengah lorong." },
+  { id: "wrongfloor", name: "Nomor Lantai Salah", hint: "Papan gantung dan indikator lift menunjukkan lantai yang salah." },
   { id: "window", name: "Sosok di Jendela", hint: "Ada sosok di balik jendela." },
   { id: "photochanged", name: "Foto Berubah", hint: "Foto di dinding menunjukkan wajah lain." },
   { id: "numbersorder", name: "Nomor Kacau", hint: "Nomor kamar tidak berurutan." },
@@ -224,6 +224,7 @@ function makeExtras(game) {
       if (door?.group) door.group.visible = true;
     }
     if (game.corridor.windowPane) game.corridor.windowPane.visible = true;
+    if (game.corridor.chairs) game.corridor.chairs.visible = false;
   };
 
   root.apply = (id) => {
@@ -259,7 +260,12 @@ function makeExtras(game) {
     else if (id === "clockwrong") {
       if (game.corridor.clockHour) game.corridor.clockHour.rotation.x = Math.PI * 0.15;
       if (game.corridor.clockMinute) game.corridor.clockMinute.rotation.x = Math.PI * 1.4;
+    } else if (id === "wrongfloor") {
+      const wrong = game.floor === 13 ? 4 : 13;
+      game.corridor.setSign?.(wrong, false);
+      game.corridor.setIndicator?.(wrong, false);
     }
+    if (game.corridor.chairs) game.corridor.chairs.visible = false;
   };
 
   root.update = (dt, gameNow) => {
@@ -333,7 +339,7 @@ function collidersFor(game, extras) {
   const corridor = game.corridor;
   if (corridor.plant?.visible) boxes.push(box(-1.12, -19.6, 0.34, 0.34));
   if (corridor.mannequin?.visible) boxes.push(box(-1.12, -19.6, 0.32, 0.3));
-  if (corridor.chairs?.visible) boxes.push(box(0, -9.6, 0.42, 0.58));
+  if (corridor.chairs) corridor.chairs.visible = false;
   boxes.push(box(1.33, -8.6, 0.12, 0.2));
   if (extras.items.extinguisher?.visible) boxes.push(box(1.27, -5.4, 0.15, 0.15));
   if (extras.items.tray?.visible) boxes.push(box(-0.85, -6.8, 0.28, 0.2));
