@@ -77,6 +77,40 @@ function findSample(scene, pred) {
   scene.traverse((obj) => { if (!sample && pred(obj)) sample = obj; });
   return sample;
 }
+function hairTexture(game) {
+  return canvasTexture(game, (g, c) => {
+    g.clearRect(0, 0, c.width, c.height);
+    for (let i = 0; i < 70; i++) {
+      const x = 6 + Math.random() * (c.width - 12);
+      const top = Math.random() * 36;
+      const len = c.height * (0.58 + Math.random() * 0.4);
+      const shade = 8 + Math.floor(Math.random() * 26);
+      g.strokeStyle = `rgba(${shade},${shade + 1},${shade + 8},${0.72 + Math.random() * 0.28})`;
+      g.lineWidth = 1.4 + Math.random() * 2.6;
+      g.beginPath();
+      g.moveTo(x, top);
+      g.bezierCurveTo(x + (Math.random() - 0.5) * 16, len * 0.35, x + (Math.random() - 0.5) * 22, len * 0.7, x + (Math.random() - 0.5) * 18, top + len);
+      g.stroke();
+    }
+    for (let i = 0; i < 28; i++) {
+      const x = 10 + Math.random() * (c.width - 20);
+      g.strokeStyle = `rgba(70,78,92,${0.18 + Math.random() * 0.22})`;
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(x, 6);
+      g.quadraticCurveTo(x + 6, c.height * 0.5, x - 4, c.height * (0.7 + Math.random() * 0.25));
+      g.stroke();
+    }
+    const fade = g.createLinearGradient(0, c.height * 0.72, 0, c.height);
+    fade.addColorStop(0, "rgba(0,0,0,0)");
+    fade.addColorStop(1, "rgba(0,0,0,0.15)");
+    g.globalCompositeOperation = "destination-out";
+    g.fillStyle = fade;
+    g.fillRect(0, c.height * 0.78, c.width, c.height * 0.22);
+    g.globalCompositeOperation = "source-over";
+  }, 256, 512);
+}
+
 function canvasTexture(game, draw, w = 512, h = 256) {
   const canvas = document.createElement("canvas");
   canvas.width = w; canvas.height = h;
@@ -109,6 +143,10 @@ function makeFactory(game) {
       if (opts.transparent != null) m.transparent = opts.transparent;
       if (opts.opacity != null) m.opacity = opts.opacity;
       if (opts.depthWrite != null) m.depthWrite = opts.depthWrite;
+      if (opts.alphaTest != null) m.alphaTest = opts.alphaTest;
+      if (opts.side != null) m.side = opts.side;
+      if (opts.roughness != null) m.roughness = opts.roughness;
+      if (opts.metalness != null) m.metalness = opts.metalness;
       return m;
     }
   };
@@ -190,6 +228,31 @@ function makeFactory(game) {
       const mesh = new Mesh(new planeSample.geometry.constructor(w, h), mat({
         color, roughness: 0.9, transparent: opacity < 1, opacity, side: 2, depthWrite: opacity > 0.85,
       }));
+      mesh.castShadow = false;
+      return mesh;
+    },
+    hairCard(w, h, map) {
+      const mesh = new Mesh(new planeSample.geometry.constructor(w, h), mat({
+        map, color: 0xffffff, roughness: 0.28, metalness: 0.22,
+        emissive: 0x10141c, emissiveIntensity: 0.22,
+        transparent: true, alphaTest: 0.22, side: 2, depthWrite: false,
+      }));
+      mesh.castShadow = false;
+      return mesh;
+    },
+    glowPlane(w, h, color) {
+      const material = basicSample ? basicSample.material.clone() : mat({ color, emissive: color, emissiveIntensity: 1.4 });
+      if (material.color) material.color.set(color);
+      const mesh = new Mesh(new planeSample.geometry.constructor(w, h), material);
+      mesh.castShadow = false;
+      return mesh;
+    },
+    ink(w, h, d) {
+      const material = basicSample ? basicSample.material.clone() : mat({ color: 0x020204 });
+      if (material.color) material.color.set(0x030306);
+      material.map = null;
+      material.needsUpdate = true;
+      const mesh = new Mesh(new boxSample.geometry.constructor(w, h, d), material);
       mesh.castShadow = false;
       return mesh;
     },
@@ -297,27 +360,41 @@ function makePerson(F, opts = {}) {
     skull.scale.set(0.86, 1.2, 0.9);
   }
   const hair = [];
-  if (opts.hair) {
+  if (opts.hair && opts.veilFace && opts.hairMap) {
+    const mass = new F.Group();
+    head.add(mass);
+    addMesh(mass, F.sphere(0.1 * h, 0x07080c, 0x10141c, { glow: 0.18, shadow: false }), 0, 0.17 * h, -0.02 * h).scale.set(1.02, 0.72, 0.92);
+    for (let i = 0; i < 22; i++) {
+      const card = F.hairCard((0.085 + (i % 4) * 0.01) * h, (1.05 + (i % 5) * 0.04) * h, opts.hairMap);
+      const t = i / 21;
+      const ang = -1.35 + t * 2.7;
+      card.position.set(Math.sin(ang) * 0.09 * h, -0.34 * h, Math.cos(ang) * 0.07 * h);
+      card.rotation.y = ang;
+      card.rotation.z = Math.sin(ang) * 0.08;
+      mass.add(card);
+      hair.push(card);
+    }
+    for (let i = 0; i < 8; i++) {
+      const veil = F.hairCard(0.07 * h, (0.7 + (i % 3) * 0.06) * h, opts.hairMap);
+      const x = (-0.12 + i * 0.034) * h;
+      if (i === 4) continue;
+      veil.position.set(x, -0.14 * h, 0.1 * h);
+      veil.rotation.y = x * 1.4;
+      veil.rotation.z = (i - 3.5) * 0.03;
+      mass.add(veil);
+      hair.push(veil);
+    }
+    mass.userData.sway = true;
+    hair.mass = mass;
+  } else if (opts.hair) {
     addMesh(head, F.sphere(0.1 * h, opts.hair, 0, { shadow: false }), 0, 0.16 * h, -0.02 * h).scale.set(0.95, 0.7, 0.9);
-    const count = opts.veilFace ? 9 : 5;
-    for (let i = 0; i < count; i++) {
-      const strand = F.card((opts.veilFace ? 0.022 : 0.024) * h, (opts.veilFace ? 0.92 : 0.48) * h, opts.hair, 0.94);
-      const slot = i - (count - 1) / 2;
-      const side = slot * (opts.veilFace ? 0.024 : 0.036) * h + (opts.veilFace && Math.abs(slot) < 0.6 ? Math.sign(slot || 1) * 0.03 * h : 0);
-      strand.position.set(side, opts.veilFace ? -0.22 * h : -0.08 * h, opts.veilFace ? 0.085 * h : -0.05 * h);
-      strand.rotation.z = side * 1.4;
-      head.add(strand);
-      hair.push(strand);
-    }
-    if (!opts.veilFace) {
-      addMesh(g, F.card(0.16 * h, 0.7 * h, opts.hair, 0.95), 0, 1.05 * h, -0.08 * h);
-    }
+    addMesh(g, F.card(0.18 * h, 0.62 * h, opts.hair, 0.96), 0, 1.08 * h, -0.08 * h);
   }
   if (opts.cap) {
     addMesh(head, F.cyl(0.1 * h, 0.105 * h, 0.045 * h, opts.cap), 0, 0.24 * h, 0);
     addMesh(head, F.box(0.16 * h, 0.016 * h, 0.1 * h, opts.cap), 0, 0.21 * h, 0.06 * h);
   }
-  g.userData.rig = { head, torso, panels, hair, arms: [armL, armR] };
+  g.userData.rig = { head, torso, panels, hair, hairMass: hair.mass || null, arms: [armL, armR] };
   g.userData.looked = false;
   g.userData.jitter = 0;
   g.visible = false;
@@ -330,9 +407,9 @@ function makeShadow(F, scale = 1.6) {
     if (!obj.material) return;
     obj.material = obj.material.clone();
     obj.material.transparent = true;
-    obj.material.opacity = 0.84;
-    if (obj.material.color) obj.material.color.set(0x16161c);
-    if (obj.material.emissive) { obj.material.emissive.set(0x1a1a22); obj.material.emissiveIntensity = 0.35; }
+    obj.material.opacity = 0.96;
+    if (obj.material.color) obj.material.color.set(0x07070c);
+    if (obj.material.emissive) { obj.material.emissive.set(0x2a3140); obj.material.emissiveIntensity = 0.55; }
     obj.material.depthWrite = false;
     obj.material.roughness = 1;
   });
@@ -350,12 +427,47 @@ function makeShadow(F, scale = 1.6) {
   return g;
 }
 
-function makeKuntilanak(F) {
+function makeKuntilanak(F, hairMap) {
   const g = makePerson(F, {
-    cloth: 0xe7e2da, skin: 0xd5d0c8, dress: 0xefeae2, hair: 0x0b0908, glow: 0x3a332c,
+    cloth: 0xe7e2da, skin: 0xd5d0c8, dress: 0xefeae2, hair: 0x0b0908, hairMap, glow: 0x3a332c,
     veilFace: true, sheer: true, thin: true, float: true,
   });
   g.position.y = 0.1;
+  return g;
+}
+
+function inkify(mesh) {
+  const src = mesh.material;
+  if (src?.clone) {
+    mesh.material = src.clone();
+    mesh.material.color?.set(0x020204);
+    if (mesh.material.emissive) mesh.material.emissive.set(0x000000);
+    mesh.material.map = null;
+    mesh.material.roughness = 1;
+  }
+  mesh.castShadow = false;
+  return mesh;
+}
+
+function makeHangSilhouette(F) {
+  const g = new F.Group();
+  addMesh(g, inkify(F.cyl(0.012, 0.012, 0.72, 0x020204, 0, { shadow: false })), 0, 1.95, 0);
+  const body = new F.Group();
+  g.add(body);
+  const head = inkify(F.sphere(0.11, 0x020204, 0, { shadow: false }));
+  head.scale.set(0.85, 1.15, 0.8);
+  addMesh(body, head, 0, 1.48, 0);
+  addMesh(body, inkify(F.capsule(0.11, 0.42, 0x020204)), 0, 1.05, 0);
+  const armL = addMesh(body, inkify(F.capsule(0.035, 0.5, 0x020204)), -0.16, 1.02, 0);
+  const armR = addMesh(body, inkify(F.capsule(0.035, 0.5, 0x020204)), 0.16, 1.02, 0);
+  armL.rotation.z = 0.12;
+  armR.rotation.z = -0.12;
+  addMesh(body, inkify(F.capsule(0.04, 0.55, 0x020204)), -0.06, 0.42, 0);
+  addMesh(body, inkify(F.capsule(0.04, 0.55, 0x020204)), 0.06, 0.42, 0);
+  g.userData.rig = { head: body, torso: body, panels: [], hair: [], arms: [] };
+  g.userData.looked = false;
+  g.userData.jitter = 0;
+  g.visible = false;
   return g;
 }
 
@@ -446,7 +558,11 @@ function tickFigure(fig, dt, time, game) {
     panel.rotation.z = Math.sin(time * 1.3 + i) * 0.05;
     if (panel.userData.shader) panel.userData.shader.uniforms.uTime.value = time;
   });
-  if (rig.hair) rig.hair.forEach((strand, i) => { strand.rotation.x = Math.sin(time * 1.1 + i * 0.4) * 0.04; });
+  if (rig.hairMass) {
+    rig.hairMass.rotation.z = Math.sin(time * 1.05) * 0.045;
+    rig.hairMass.rotation.x = Math.sin(time * 0.8) * 0.02;
+  }
+  if (rig.hair) rig.hair.forEach((strand, i) => { strand.rotation.z = Math.sin(time * 1.15 + i * 0.35) * 0.03; });
   if (Math.sin(time * 0.37 + fig.position.z) > 0.992 && rig.head) rig.head.rotation.z = 0.08;
   else if (rig.head) rig.head.rotation.z *= 0.9;
   const seen = lookingAt(game, fig);
@@ -523,6 +639,7 @@ function applyMood(game, id, hemi, ambient) {
 
 function makeWorld(game) {
   const F = makeFactory(game);
+  const hairMap = hairTexture(game);
   const scene = game.corridor.scene;
   const figures = {};
   const place = (id, obj, x, y, z, ry = 0) => {
@@ -566,15 +683,15 @@ function makeWorld(game) {
   place("childdoor", makePerson(F, { cloth: 0x5a2828, skin: 0xc4beb6, pants: 0x2a2422, scale: 0.68, hair: 0x1a1412 }), -0.5, 0, -6.5, 0);
   place("bellboy", makePerson(F, { cloth: 0x7a1e1e, flatFace: true, cap: 0x641818, pants: 0x541616 }), -0.28, 0, -9.2, 0);
   place("floatghost", makePerson(F, { cloth: 0xd5dde4, skin: 0xd5dbe0, dress: 0xe4ebf0, hair: 0x1c2228, glow: 0x6d7c88, scale: 1.05, sheer: true, thin: true, float: true }), 0.05, 0.55, -16.8, 0);
-  place("kuntilanak", makeKuntilanak(F), -0.32, 0.08, -9.4, 0);
+  place("kuntilanak", makeKuntilanak(F, hairMap), -0.32, 0.08, -9.4, 0);
   place("pocong", makePocong(F), 0.38, 0, -11.6, 0);
   place("blackdress", makePerson(F, { cloth: 0x121016, skin: 0xbdb6ae, dress: 0x16141c, hair: 0x0c0a0e, sheer: true, thin: true }), 0.42, 0, -8.8, 0);
   place("farfigure", makePerson(F, { cloth: 0x141218, skin: 0x8d8680, scale: 1.08 }), 0.12, 0, -18.4, 0);
-  place("chasefigure", makePerson(F, { cloth: 0xe4dfd6, skin: 0xd8d2ca, dress: 0xece7df, hair: 0x14100e, glow: 0x6a5e52, scale: 1.12, veilFace: true, thin: true }), 0.02, 0, -17.2, 0);
-  place("behindyou", makeKuntilanak(F), 0, 0.06, -0.4, Math.PI);
-  place("peekdoor", makePerson(F, { cloth: 0x1c2838, skin: 0xbdb6ae, pants: 0x18202c }), 0.82, 0, -6.4, 0);
+  place("chasefigure", makePerson(F, { cloth: 0xe4dfd6, skin: 0xd8d2ca, dress: 0xece7df, hair: 0x14100e, hairMap, glow: 0x6a5e52, scale: 1.12, veilFace: true, thin: true }), 0.02, 0, -17.2, 0);
+  place("behindyou", makeKuntilanak(F, hairMap), 0, 0.06, -0.4, Math.PI);
+  place("peekdoor", makePerson(F, { cloth: 0x243044, skin: 0xe4ddd4, pants: 0x1a2230, glow: 0x6a6258, scale: 1.12 }), 0.7, 0, -6.2, -0.4);
   place("ceilingcrawl", makeCrawler(F), 0.02, 2.18, -8.2, Math.PI);
-  place("tallshadow", makeShadow(F, 1.72), 0.82, 0, -10.2, 0);
+  place("tallshadow", makeShadow(F, 1.9), 0.7, 0, -10.0, 0);
 
   const chair = new F.Group();
   addMesh(chair, F.box(0.5, 0.07, 0.46, 0x2c2c2c), 0, 0.52, 0);
@@ -594,8 +711,8 @@ function makeWorld(game) {
   pergi.rotation.y = 0;
   place("pergi", pergi, 0, 2.05, -11.2);
 
-  const shadow = makeShadow(F, 1.9);
-  place("shadowwall", shadow, 0.78, 0, -8.8, 0);
+  const shadow = makeShadow(F, 2.05);
+  place("shadowwall", shadow, 0.62, 0, -8.6, 0);
 
   const eyes = new F.Group();
   addMesh(eyes, F.sphere(0.22, 0x070709, 0, { shadow: false }), 0, 0.02, -0.08);
@@ -620,10 +737,25 @@ function makeWorld(game) {
   hands.userData.jitter = 0;
   place("handsdoor", hands, 0.35, 0, -11.6, Math.PI);
 
-  const hang = makePerson(F, { cloth: 0x101014, skin: 0x16161c, face: false, scale: 1.02, thin: true });
-  hang.rotation.z = 0.18;
-  addMesh(hang, F.cyl(0.012, 0.012, 0.85, 0x2a241c, 0, { shadow: false }), 0, 2.05, 0);
-  place("windowhang", hang, 0.92, 0.62, -17.6, -Math.PI / 2);
+  const hang = new F.Group();
+  const glow = F.glowPlane(1.85, 2.45, 0xe7f4ff);
+  glow.rotation.y = -Math.PI / 2;
+  glow.position.set(0.05, 1.58, 0);
+  hang.add(glow);
+  addMesh(hang, F.box(0.07, 2.6, 0.07, 0x1a140f), 0.0, 1.58, -0.96);
+  addMesh(hang, F.box(0.07, 2.6, 0.07, 0x1a140f), 0.0, 1.58, 0.96);
+  addMesh(hang, F.box(0.07, 0.07, 2.0, 0x1a140f), 0.0, 2.84, 0);
+  addMesh(hang, F.box(0.07, 0.07, 2.0, 0x1a140f), 0.0, 0.32, 0);
+  const sil = makeHangSilhouette(F);
+  sil.rotation.y = Math.PI / 2;
+  sil.position.set(-0.06, 0.02, 0);
+  sil.scale.set(1.25, 1.2, 1.25);
+  sil.visible = true;
+  hang.add(sil);
+  hang.userData.hangBody = sil;
+  hang.userData.looked = false;
+  hang.userData.jitter = 0;
+  place("windowhang", hang, 0.92, 0, -13.6, 0.72);
 
   const ajarHand = makeHand(F, 2.4);
   place("ajarHand", ajarHand, 1.02, 0.92, -14.7, -Math.PI / 2);
@@ -770,14 +902,14 @@ function makeWorld(game) {
       figures.floatghost.position.x = 0.2 + Math.sin(g.time * 0.8) * 0.4;
     }
     if (id === "shadowwall" && figures.shadowwall.visible) {
-      figures.shadowwall.position.z = -8.8 + Math.sin(g.time * 1.15) * 1.2;
+      figures.shadowwall.position.z = -8.6 + Math.sin(g.time * 1.15) * 1.15;
     }
     if (id === "tallshadow" && figures.tallshadow.visible) {
-      figures.tallshadow.position.z = -10.2 + Math.sin(g.time * 0.85) * 1.3;
+      figures.tallshadow.position.z = -10.0 + Math.sin(g.time * 0.85) * 1.2;
     }
     if (id === "peekdoor" && figures.peekdoor.visible) {
       const out = (Math.sin(g.time * 1.5) + 1) * 0.5;
-      figures.peekdoor.position.x = 1.12 - out * 0.4;
+      figures.peekdoor.position.x = 0.92 - out * 0.38;
     }
     if (id === "ceilingcrawl" && figures.ceilingcrawl.visible) {
       figures.ceilingcrawl.position.z = -8.4 + Math.sin(g.time * 0.7) * 1.1;
@@ -786,8 +918,8 @@ function makeWorld(game) {
     if (id === "pocong" && figures.pocong.visible) {
       figures.pocong.position.y = Math.abs(Math.sin(g.time * 2.1)) * 0.08;
     }
-    if (id === "windowhang" && figures.windowhang.visible) {
-      figures.windowhang.rotation.z = 0.12 + Math.sin(g.time * 1.3) * 0.08;
+    if (id === "windowhang" && figures.windowhang.visible && figures.windowhang.userData.hangBody) {
+      figures.windowhang.userData.hangBody.rotation.z = Math.sin(g.time * 1.15) * 0.07;
     }
     if (id === "behindyou") {
       figures.behindyou.visible = Math.cos(g.yaw) < -0.2;
