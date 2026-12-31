@@ -392,6 +392,7 @@ function setupWalkToggle(game) {
   };
   btn.addEventListener("click", (e) => {
     e.preventDefault();
+    unlockAudio();
     if (game.state !== "play") return;
     setWalking(!game.holdWalk);
   });
@@ -477,7 +478,10 @@ function patchGame(game) {
     if (moved > 0.0004) {
       this.bob += dt * speed * 3.4;
       this.stepPhase += dt * speed * 3.4;
-      if (this.stepPhase >= Math.PI) this.stepPhase -= Math.PI;
+      if (this.stepPhase >= Math.PI) {
+        this.stepPhase -= Math.PI;
+        window.__k404?.audio?.footstep?.();
+      }
     }
     if (this.z < -5) this.ventured = true;
     const limit = 1.45 - 0.34;
@@ -560,11 +564,32 @@ function playIntro(onDone) {
   el.querySelector("#k404-next").onclick = next;
 }
 
+function unlockAudio() {
+  try { window.__k404?.audio?.unlock?.(); } catch {}
+  try {
+    const ctx = window.__k404?.audio?.ctx;
+    if (ctx && ctx.state === "suspended") ctx.resume();
+  } catch {}
+}
+
+function hookAudio() {
+  const resume = () => unlockAudio();
+  window.addEventListener("pointerdown", resume, true);
+  window.addEventListener("touchstart", resume, true);
+  window.addEventListener("click", resume, true);
+  window.addEventListener("keydown", resume, true);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") unlockAudio();
+  });
+  window.__k404.unlockAudio = unlockAudio;
+}
+
 function hookStart() {
   let bypass = false;
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("#t-start, #r-again");
     if (!btn || bypass) return;
+    unlockAudio();
     if (introSeen()) return;
     e.preventDefault();
     e.stopImmediatePropagation();
@@ -578,6 +603,7 @@ function hookStart() {
 
 waitGame().then((game) => {
   patchGame(game);
+  hookAudio();
   hookStart();
   const hint = document.getElementById("hint");
   if (hint) hint.textContent = "Geser layar untuk melihat sekeliling · Ketuk JALAN untuk berjalan, BERHENTI untuk berhenti";
