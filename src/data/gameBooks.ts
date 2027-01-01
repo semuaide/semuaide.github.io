@@ -24,6 +24,7 @@ export const GAME_BOOK_MAP: Record<string, Record<string, number>> = {
   "lantai-b3": {"01": 273, "02": 72, "03": 274, "04": 142, "05": 139, "06": 202, "07": 141, "08": 201, "09": 275, "10": 276, "11": 277, "12": 278, "13": 279, "14": 280, "15": 213, "16": 281, "17": 282, "18": 283},
   "loper-koran": {"wonder": 284, "matilda": 124, "laskar-pelangi": 217, "the-kite-runner": 285, "the-boy-who-harnessed-the-wind": 286, "atomic-habits": 1, "rich-dad-poor-dad": 5, "i-am-malala": 287, "bumi-manusia": 216, "ready-player-one": 288, "charlottes-web": 39, "the-hunger-games": 289},
   "pasukan-mini": {"57": 57, "40": 40, "41": 41, "43": 43, "50": 50, "52": 52, "48": 48, "44": 44, "46": 46, "53": 53, "54": 54, "58": 58, "229": 229, "230": 230, "286": 286, "18": 18, "42": 42, "49": 49, "47": 47, "45": 45, "124": 124, "125": 125, "38": 38, "37": 37, "17": 17},
+  "gasing-tempur": {"the-art-of-war": 55, "the-book-of-five-rings": 214, "grit": 83, "project-hail-mary": 229, "nusantara": 223, "the-jungle-book": 40, "eragon": 53, "endurance": 175, "treasure-island": 57, "tao-of-jeet-kune-do": 218},
 };
 
 /** Jumlah buku di daftar masing-masing game. */
@@ -47,4 +48,5 @@ export const GAME_BOOK_TOTALS: Record<string, number> = {
   "lantai-b3": 18,
   "loper-koran": 12,
   "pasukan-mini": 25,
+  "gasing-tempur": 10,
 };

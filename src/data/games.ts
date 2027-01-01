@@ -1,5 +1,5 @@
 /**
- * Katalog game portal Semuaide GitHub (19 Game).
+ * Katalog game portal Semuaide GitHub (20 Game).
  * Untuk menambah game baru: cukup tambahkan satu entri di GAMES.
  * Urutan entri = urutan kartu di beranda dan urutan pill progres gabungan.
  * storageKey adalah kunci localStorage yang dipakai game itu untuk menyimpan bukunya.
@@ -364,5 +364,22 @@ export const GAMES: GameInfo[] = [
     accent: "#3f9a4c",
     accentDeep: "#2b7036",
     tint: "#eef8ef",
+  },
+  {
+    id: "gasing-tempur",
+    name: "Gasing Tempur",
+    shortName: "Gasing Tempur",
+    category: "Aksi & Arkade",
+    bookTotal: 10,
+    url: "https://semuaide.github.io/gasing-tempur/",
+    storageKey: "semuaide_gasing_tempur_v1",
+    image: "./games/gasing-tempur.jpg",
+    imageWebp: "./games/gasing-tempur.webp",
+    imageAlt: "Cuplikan dua gasing menyala bertarung di arena candi Gasing Tempur",
+    hook: "Rakit gasing, luncurkan dengan timing, lalu kalahkan rival dengan jurus di lima arena candi: Candi Lumut, Pelataran Air, Gerbang Api, Menara Petir, dan Singgasana Rimba.",
+    pills: ["Gasing 3D", "Jurus", "5 Arena"],
+    accent: "#1aa89a",
+    accentDeep: "#0e746b",
+    tint: "#e8f8f6",
   },
 ];
