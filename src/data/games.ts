@@ -1,6 +1,7 @@
 /**
- * Katalog game portal Semuaide GitHub (21 Game).
+ * Katalog game portal Semuaide GitHub.
  * Untuk menambah game baru: cukup tambahkan satu entri di GAMES.
+ * Entri dengan hidden: true tetap ada agar progres tersimpan, tetapi tidak tampil di portal.
  * Urutan entri = urutan kartu di beranda dan urutan pill progres gabungan.
  * storageKey adalah kunci localStorage yang dipakai game itu untuk menyimpan bukunya.
  * Format tiap game berbeda (array angka, array teks, atau objek); pembacaannya
@@ -32,6 +33,7 @@ export interface GameInfo {
   accent: string;
   accentDeep: string;
   tint: string;
+  hidden?: boolean;
 }
 
 export const GAMES: GameInfo[] = [
@@ -329,6 +331,7 @@ export const GAMES: GameInfo[] = [
     accent: "#d97742",
     accentDeep: "#a65124",
     tint: "#fff2ea",
+    hidden: true,
   },
   {
     id: "duel",
@@ -363,6 +366,7 @@ export const GAMES: GameInfo[] = [
     accent: "#5e8f6b",
     accentDeep: "#3f6b4b",
     tint: "#ecf6ef",
+    hidden: true,
   },
 
   {
@@ -400,3 +404,5 @@ export const GAMES: GameInfo[] = [
     tint: "#eef8ef",
   },
 ];
+
+export const VISIBLE_GAMES: GameInfo[] = GAMES.filter((g) => !g.hidden);

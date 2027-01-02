@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { GAMES } from "./data/games";
+import { VISIBLE_GAMES } from "./data/games";
 import { BOOKS } from "./data/books";
 import { GAME_BOOK_MAP } from "./data/gameBooks";
 
@@ -138,7 +138,7 @@ export interface Progress {
 export function readProgress(): Progress {
   const byGame: Record<string, number[]> = {};
   const sources: Record<number, string[]> = {};
-  for (const g of GAMES) {
+  for (const g of VISIBLE_GAMES) {
     const ids = readGameBooks(g.id);
     byGame[g.id] = ids;
     for (const id of ids) {

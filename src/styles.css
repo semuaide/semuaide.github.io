@@ -468,7 +468,7 @@ h1, h2, h3, h4, p { margin: 0; }
   color: #fff2f3;
 }
 
-/* Koleksi 21 game: filter dan kartu yang seimbang */
+/* Koleksi 19 game: filter dan kartu yang seimbang */
 .games-end { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .games-end .soon { margin-top: 0; line-height: 1.6; }
 .breakdown-groups { display: grid; gap: 14px; margin-top: 18px; }

@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
-import { GAMES, GAME_CATEGORIES, type GameCategory, type GameInfo } from "./data/games";
+import { GAMES, VISIBLE_GAMES, GAME_CATEGORIES, type GameCategory, type GameInfo } from "./data/games";
 import { BOOKS, CATEGORIES, type Book } from "./data/books";
 import { useProgress, type Progress } from "./progress";
 
 type StatusFilter = "semua" | "terbuka" | "terkunci";
 
-const NEO = GAMES[0];
+const NEO = VISIBLE_GAMES[0];
 const gameById = (id: string) => GAMES.find((g) => g.id === id)!;
 const KAZE = gameById("kaze-pedang-angin");
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -57,9 +57,9 @@ function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="wrap hero-copy">
-        <span className="badge-line">{GAMES.length} GAME · 3 KATEGORI</span>
+        <span className="badge-line">{VISIBLE_GAMES.length} GAME · 3 KATEGORI</span>
         <h1 id="hero-title" className="display">Main seru.<br />Pulang bawa buku.</h1>
-        <p className="sub">Mainkan {GAMES.length} game langsung dari browser tanpa instal. Setiap ronde membuka ringkasan buku best-seller dunia lengkap dengan sampul aslinya.</p>
+        <p className="sub">Mainkan {VISIBLE_GAMES.length} game langsung dari browser tanpa instal. Setiap ronde membuka ringkasan buku best-seller dunia lengkap dengan sampul aslinya.</p>
         <div className="cta-bar">
           <span className="cta-label"><span className="mono">01</span><i aria-hidden>·</i>{NEO.name}</span>
           <a className="cta-btn" href={NEO.url}>Main Sekarang <Icon n="arrow" s={17} /></a>
@@ -97,7 +97,7 @@ function Feature({ progress }: { progress: Progress }) {
               <button type="button" className={alive ? "on" : ""} aria-pressed={alive} onClick={() => setAlive(true)}>Hidup</button>
             </div>
           </div>
-          <h2 id="feature-title" className="display">{GAMES.length} dunia.<br />Satu rak buku.</h2>
+          <h2 id="feature-title" className="display">{VISIBLE_GAMES.length} dunia.<br />Satu rak buku.</h2>
           <p className="feature-note">Bukan cuma main. Setiap ronde, menang atau kalah, meninggalkan buku di rak yang sama. Nyalakan untuk melihatnya bergerak.</p>
         </div>
 
@@ -105,7 +105,7 @@ function Feature({ progress }: { progress: Progress }) {
           <div className="stage-art">
             <Banner game={KAZE} className="stage-img" />
             <span className="glass glass-a"><b className="mono">{progress.unique.length} / {total}</b> Buku Terbuka</span>
-            <span className="glass glass-b"><b className="mono">{GAMES.length}</b> Game</span>
+            <span className="glass glass-b"><b className="mono">{VISIBLE_GAMES.length}</b> Game</span>
           </div>
 
           <div className="callout co-1"><span className="co-pill"><i />Skill otomatis</span><span className="co-line" /></div>
@@ -128,7 +128,7 @@ function GameCard({ game, unlocked, index }: { game: GameInfo; unlocked: number;
       </a>
       <div className="game-body">
         <div className="game-meta">
-          <span className="mono game-no">{pad(index + 1)} / {pad(GAMES.length)}</span>
+          <span className="mono game-no">{pad(index + 1)} / {pad(VISIBLE_GAMES.length)}</span>
           <span className="game-unlocked mono"><Icon n="book" s={13} /> {unlocked} / {game.bookTotal} buku</span>
         </div>
         <h3>{game.name}</h3>
@@ -146,13 +146,13 @@ function Games({ progress }: { progress: Progress }) {
   const [activeCat, setActiveCat] = useState<"Semua" | GameCategory>("Semua");
 
   const counts = useMemo(() => {
-    const map: Record<string, number> = { Semua: GAMES.length };
-    for (const g of GAMES) map[g.category] = (map[g.category] ?? 0) + 1;
+    const map: Record<string, number> = { Semua: VISIBLE_GAMES.length };
+    for (const g of VISIBLE_GAMES) map[g.category] = (map[g.category] ?? 0) + 1;
     return map;
   }, []);
 
   const visibleGames = useMemo(
-    () => (activeCat === "Semua" ? GAMES : GAMES.filter((g) => g.category === activeCat)),
+    () => (activeCat === "Semua" ? VISIBLE_GAMES : VISIBLE_GAMES.filter((g) => g.category === activeCat)),
     [activeCat]
   );
 
@@ -160,9 +160,9 @@ function Games({ progress }: { progress: Progress }) {
     <section className="games" id="game" aria-labelledby="games-title">
       <div className="wrap">
         <div className="games-head">
-          <span className="kicker mono">03 — DAFTAR {GAMES.length} GAME</span>
+          <span className="kicker mono">03 — DAFTAR {VISIBLE_GAMES.length} GAME</span>
           <h2 id="games-title" className="display">Pilih duniamu.</h2>
-          <p className="sub-dark">Pilih salah satu dari {GAMES.length} game dan langsung main di browser: {counts["Aksi & Arkade"] ?? 0} game Aksi &amp; Arkade, {counts["Horor 3D"] ?? 0} game Horor 3D, dan {counts["Santai & Puzzle"] ?? 0} game Santai &amp; Puzzle.</p>
+          <p className="sub-dark">Pilih salah satu dari {VISIBLE_GAMES.length} game dan langsung main di browser: {counts["Aksi & Arkade"] ?? 0} game Aksi &amp; Arkade, {counts["Horor 3D"] ?? 0} game Horor 3D, dan {counts["Santai & Puzzle"] ?? 0} game Santai &amp; Puzzle.</p>
           <div className="game-filters" role="tablist" aria-label="Filter kategori game">
             {GAME_CATEGORIES.filter((c) => (counts[c] ?? 0) > 0).map((c) => (
               <button
@@ -180,16 +180,16 @@ function Games({ progress }: { progress: Progress }) {
         </div>
         <div className={"cards" + (activeCat !== "Semua" && visibleGames.length <= 2 ? " cards-small" : "")}>
           {visibleGames.map((g) => {
-            const globalIdx = GAMES.indexOf(g);
+            const globalIdx = VISIBLE_GAMES.indexOf(g);
             return (
               <GameCard key={g.id} game={g} index={globalIdx} unlocked={progress.byGame[g.id]?.length ?? 0} />
             );
           })}
         </div>
         <div className="games-end">
-          <p className="soon mono" aria-live="polite">{activeCat === "Semua" ? GAMES.length + " GAME SIAP DIMAINKAN" : "MENAMPILKAN " + visibleGames.length + " DARI " + GAMES.length + " GAME · " + activeCat.toUpperCase()}</p>
+          <p className="soon mono" aria-live="polite">{activeCat === "Semua" ? VISIBLE_GAMES.length + " GAME SIAP DIMAINKAN" : "MENAMPILKAN " + visibleGames.length + " DARI " + VISIBLE_GAMES.length + " GAME · " + activeCat.toUpperCase()}</p>
           {activeCat !== "Semua" && (
-            <button type="button" className="gf-pill" onClick={() => setActiveCat("Semua")}>Lihat semua {GAMES.length} game</button>
+            <button type="button" className="gf-pill" onClick={() => setActiveCat("Semua")}>Lihat semua {VISIBLE_GAMES.length} game</button>
           )}
         </div>
       </div>
@@ -239,7 +239,7 @@ function Shelf({ progress, onRead }: { progress: Progress; onRead: (b: Book) => 
         <div className="rak-intro">
           <span className="kicker mono light">04 — PUSTAKA ({BOOKS.length} BUKU)</span>
           <h2 id="rak-title" className="display">Rak Buku Gabungan.</h2>
-          <p className="sub">Koleksi ini berisi {BOOKS.length} buku. Buku yang kamu buka dari {GAMES.length} game yang tersedia otomatis muncul di rak ini.</p>
+          <p className="sub">Koleksi ini berisi {BOOKS.length} buku. Buku yang kamu buka dari {VISIBLE_GAMES.length} game yang tersedia otomatis muncul di rak ini.</p>
         </div>
 
         <div className="window">
@@ -259,8 +259,8 @@ function Shelf({ progress, onRead }: { progress: Progress; onRead: (b: Book) => 
                 <span style={{ width: `${Math.max(pct, opened > 0 ? 4 : 0)}%` }} />
               </div>
               <div className="breakdown-groups">
-                {GAME_CATEGORIES.filter((c): c is GameCategory => c !== "Semua" && GAMES.some((g) => g.category === c)).map((c) => {
-                  const group = GAMES.filter((g) => g.category === c);
+                {GAME_CATEGORIES.filter((c): c is GameCategory => c !== "Semua" && VISIBLE_GAMES.some((g) => g.category === c)).map((c) => {
+                  const group = VISIBLE_GAMES.filter((g) => g.category === c);
                   return (
                     <div className="breakdown-group" key={c}>
                       <h3 className="breakdown-title mono">{c} <span>{group.length} game</span></h3>
@@ -404,7 +404,7 @@ function FinalCta() {
       </div>
       <footer className="footer">
         <div className="wrap footer-inner">
-          <span>Semuaide GitHub · {GAMES.length} Game · {GAMES.filter((g) => g.category === "Horor 3D").length} Horor Adaptif · {BOOKS.length} Buku</span>
+          <span>Semuaide GitHub · {VISIBLE_GAMES.length} Game · {VISIBLE_GAMES.filter((g) => g.category === "Horor 3D").length} Horor Adaptif · {BOOKS.length} Buku</span>
         </div>
       </footer>
     </section>
