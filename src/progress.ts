@@ -97,6 +97,7 @@ const ADAPTERS: Record<string, Adapter> = {
   "loper-koran": objectAdapter("semuaide_loper_koran_v1", "portalBookIds"),
   "pasukan-mini": objectAdapter("semuaide_pasukan_mini_v1", "portalBookIds"),
   "gasing-tempur": objectAdapter("semuaide_gasing_tempur_v1", "portalBookIds"),
+  "kursi-panas": objectAdapter("semuaide_kursi_panas_v1", "portalBookIds"),
 };
 
 /** Id buku game -> id rak portal. Id teks angka seperti "01" juga dicoba sebagai "1". */

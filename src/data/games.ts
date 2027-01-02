@@ -1,5 +1,5 @@
 /**
- * Katalog game portal Semuaide GitHub (20 Game).
+ * Katalog game portal Semuaide GitHub (21 Game).
  * Untuk menambah game baru: cukup tambahkan satu entri di GAMES.
  * Urutan entri = urutan kartu di beranda dan urutan pill progres gabungan.
  * storageKey adalah kunci localStorage yang dipakai game itu untuk menyimpan bukunya.
@@ -381,5 +381,22 @@ export const GAMES: GameInfo[] = [
     accent: "#1aa89a",
     accentDeep: "#0e746b",
     tint: "#e8f8f6",
+  },
+  {
+    id: "kursi-panas",
+    name: "Kursi Panas: Jalan Menuju 1 Miliar",
+    shortName: "Kursi Panas",
+    category: "Santai & Puzzle",
+    bookTotal: 10,
+    url: "https://semuaide.github.io/kursi-panas/",
+    storageKey: "semuaide_kursi_panas_v1",
+    image: "./games/kursi-panas.jpg",
+    imageWebp: "./games/kursi-panas.webp",
+    imageAlt: "Cuplikan pembawa acara dan peserta di panggung studio kuis Kursi Panas",
+    hook: "Duduk di kursi panas studio kuis TV 3D, jawab 15 pertanyaan menuju 1 Miliar dari 336 soal, pakai bantuan, dan hadapi pembawa acara serta penonton.",
+    pills: ["Kuis 3D", "15 Level", "Bantuan"],
+    accent: "#d4a017",
+    accentDeep: "#9a7210",
+    tint: "#fff6dc",
   },
 ];
